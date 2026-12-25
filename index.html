@@ -212,6 +212,20 @@ svg.a-butter .ey,svg.a-leafy .ey{animation:none}
 @media(prefers-reduced-motion:reduce){svg.chr,svg.chr .lf,svg.chr .ey,.walker,.hopnow,.peek,.shrink{animation:none!important}.wake .ey-o{opacity:1}.wake .ey-c{opacity:0}}
 
 /* ===== v5 system: clear, fresh, grown-up ===== */
+#app > *,.page > *{flex-shrink:0}
+.editor{gap:2px}
+.erow{display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid var(--line);font-size:15px}
+.erow i{width:10px;height:10px;border-radius:50%;flex:none}
+.step{width:36px;height:36px;border-radius:10px;border:1.5px solid var(--line);background:#fff;font-size:18px;font-weight:700;color:var(--green)}
+.amt{width:62px;text-align:center;font-size:13px;font-weight:800}
+.pill{display:inline-flex;align-items:center;gap:6px;background:#fff;border-radius:999px;padding:4px 12px 4px 4px;font-size:14px;font-weight:700}
+.field{width:100%;margin-top:8px;min-height:44px;border:1.5px solid var(--line);border-radius:12px;padding:0 12px;font:16px Nunito,system-ui,sans-serif;background:#fff;color:var(--ink)}
+.mfl{border:0;background:none;padding:2px;margin:-3px;border-radius:50%;line-height:0}
+.mfl:active{transform:scale(.9)}
+.scene-wrap{position:relative}
+.scene-pop{position:absolute;left:10px;right:10px;top:10px}
+.scene-pop .card{box-shadow:0 10px 30px rgba(34,48,42,.18);padding-right:44px}
+.popx{position:absolute;top:8px;right:8px;width:32px;height:32px}
 .sheet-wrap.stay,.sheet-wrap.stay .sheet{animation:none}
 .chip,.feel4 button,.m2,.sel,.b,.row-card,.tab,.iconbtn,.tl{transition:transform .12s ease,background-color .15s,border-color .15s,color .15s;-webkit-tap-highlight-color:transparent}
 .chip:active,.feel4 button:active,.m2:active,.sel:active,.b:active,.row-card:active,.iconbtn:active,.tl:active{transform:scale(.96)}
@@ -473,9 +487,13 @@ const LUNCHES = [
 ];
 const ORDER_TXT = { leafy: 'Leafy first', beanie: 'Beanie first', bounce: 'Bounce first', mixed: 'all mixed', myway: 'your way', other: 'your own way' };
 /* ---------- state ---------- */
+const FOODS0 = [['Rice', 'bounce', 2], ['Chicken', 'beanie', 2], ['Black beans', 'beanie', 1], ['Lettuce', 'leafy', 1], ['Pico de gallo', 'leafy', 1], ['Avocado', 'butter', 1]];
+const ADDABLE = [['Corn', 'bounce'], ['Cheese', 'butter'], ['Sour cream', 'butter'], ['Tortilla chips', 'bounce'], ['Grilled peppers', 'leafy']];
+const AMT = ['Small', 'Medium', 'Large'];
+function defaultFoods() { return FOODS0.map((f) => ({ name: f[0], kind: f[1], amt: f[2] })); }
 const fresh = () => ({ screen: 'welcome', goals: ['energy'], mode: 'curious', order: ['bounce', 'beanie', 'leafy'], prev: ['leafy', 'beanie', 'bounce'], swapped: false, picked: null,
   planned: null, actual: null, feel: null, ctx: [], checkin: true, fixOpen: false, tipOpen: false, pview: 'order', ypick: null, forgot: [], learn: true,
-  day: 1, later: false, yday: null, lastTab: 'today', gTab: 'flowers', sel: null, week: 4, why: false, sheet: null, toast: null, bloom: false });
+  day: 1, later: false, yday: null, lastTab: 'today', foods: defaultFoods(), otherOrder: null, otherNote: '', fullness: null, prevLabel: null, lunchIdx: null, gTab: 'flowers', sel: null, week: 4, why: false, sheet: null, toast: null, bloom: false });
 let s = fresh();
 let photo = null;
 let anim = null;
@@ -500,7 +518,7 @@ function gardenList() {
 function snapshotYesterday() {
   if (!s.planned) s.planned = 'leafy';
   if (!s.feel) { s.feel = 'energized'; s.actual = s.actual || 'asplanned'; }
-  s.yday = { planned: s.planned, actual: s.actual, feel: s.feel, ctx: s.ctx.slice() };
+  s.yday = { planned: s.planned, actual: s.actual, feel: s.feel, ctx: s.ctx.slice(), fullness: s.fullness };
   s.planned = null; s.actual = null; s.feel = null; s.ctx = []; s.bloom = false;
 }
 function photoHTML() {
@@ -525,7 +543,7 @@ const textLink = (label, act, arg) => '<button class="tl" data-act="' + act + '"
 const meBtn = () => '<button class="iconbtn" data-act="go" data-arg="me" aria-label="Me">' + ICON.me + '</button>';
 const DAYNAME = () => s.later ? 'Monday · three weeks later' : (s.day === 2 ? 'Wednesday · 12:31' : 'Tuesday · 12:28');
 const GOALS = [['energy', 'Feel energized', 'Steadier energy through the afternoon', 'energized'], ['full', 'Feel satisfied, not stuffed', 'Supports weight goals, at your pace', 'calm'], ['curious', 'Just curious', 'Understand how food makes me feel', 'okay']];
-const MODES = { hurry: ['In a hurry', 'One tip, about five seconds'], friends: ['With friends', 'I stay quiet unless you ask'], curious: ['Curious', 'Play with the order yourself'] };
+const MODES = { hurry: ['In a hurry', 'Snap, one tip, done'], friends: ['With friends', 'Snap and I save it quietly'], curious: ['Curious', 'Play with the order yourself'] };
 function flowBar(step, backTo) {
   return '<div class="flowbar">' + (backTo ? '<button class="iconbtn" data-act="go" data-arg="' + backTo + '" aria-label="Back">' + ICON.back + '</button>' : '<span style="width:40px"></span>') +
     '<div class="dots" aria-label="Step ' + (step + 1) + ' of 4">' + [0, 1, 2, 3].map((i) => '<i class="' + (i < step ? 'done' : (i === step ? 'on' : '')) + '"></i>').join('') + '</div>' +
@@ -576,7 +594,7 @@ V.today = () => {
   if (s.day === 2 && y) {
     let panel = '<p class="fine" style="text-align:center;margin:6px 0 0">Tap the petals or the center</p>';
     if (s.ypick === 'petals') panel = '<div class="inset pop">' + mixBar(false) + '<p class="fine" style="margin-top:8px">Ate it ' + (yate || ORDER_TXT[y.planned] + ' (planned)') + '</p></div>';
-    if (s.ypick === 'felt') panel = '<div class="inset pop row" style="align-items:center;flex-wrap:nowrap">' + (y.feel ? feelIcon(y.feel, 40) + '<span class="small"><b>Felt ' + yfelt + '</b> · 3:05 pm' + (y.ctx.length ? '<br><span class="muted">' + esc(y.ctx.join(' · ')) + '</span>' : '') + '</span>' : '<span class="small">No check-in yesterday.</span>') + '</div>';
+    if (s.ypick === 'felt') panel = '<div class="inset pop row" style="align-items:center;flex-wrap:nowrap">' + (y.feel ? feelIcon(y.feel, 40) + '<span class="small"><b>Felt ' + yfelt + '</b> · 3:05 pm' + (y.fullness ? ' · ' + esc(y.fullness.toLowerCase()) : '') + (y.ctx.length ? '<br><span class="muted">' + esc(y.ctx.join(' · ')) + '</span>' : '') + '</span>' : '<span class="small">No check-in yesterday.</span>') + '</div>';
     yCard = '<div class="tcard col"><p class="eyebrow">Yesterday · burrito bowl</p><div style="position:relative;width:146px;margin:-4px auto -6px">' +
       '<button data-act="ypick" data-arg="petals" aria-label="See what was on the plate" class="' + (s.ypick ? '' : 'nudge') + '" style="border:0;background:none;padding:0;display:block;border-radius:50%">' + flowerSVG(TODAY.kinds, 146, { seed: 9, spread: 300, cy: 100, center: y.feel || 'none', centerScale: 1.3 }) + '</button>' +
       '<button data-act="ypick" data-arg="felt" aria-label="See how you felt" style="position:absolute;left:50%;top:50%;width:50px;height:50px;margin:-25px 0 0 -25px;border-radius:50%;border:' + (s.ypick === 'felt' ? '2px dashed var(--green)' : '0') + ';background:transparent">' + (s.ypick ? '' : '<span class="ping"></span>') + '</button></div>' + panel + '</div>';
@@ -599,7 +617,8 @@ V.garden = () => {
   let body;
   if (s.gTab === 'flowers') {
     body = (s.later ? '<div class="seg time">' + ['Week 1', 'Week 2', 'Week 3', 'Now'].map((t, i) => '<button class="' + (s.week === i + 1 ? 'on' : '') + '" data-act="week" data-arg="' + (i + 1) + '">' + t + '</button>').join('') + '</div>' : '') +
-      gardenScene(list) + memoryCard(s.sel !== null ? all[s.sel] : null) +
+      '<div class="scene-wrap">' + gardenScene(list) + (s.sel !== null && all[s.sel] ? '<div class="scene-pop">' + memoryCard(all[s.sel]) + '<button class="iconbtn popx" data-act="sel" data-arg="' + s.sel + '" aria-label="Close">' + ICON.close + '</button></div>' : '') + '</div>' +
+      (s.sel === null ? '<p class="fine" style="text-align:center">Tap a flower to look back at that lunch.</p>' : '') +
       '<div class="legend centered">' + Object.keys(FEEL).map((f) => '<span>' + feelIcon(f, 18) + FEEL[f] + '</span>').join('') + '</div>';
   } else body = patterns(all);
   return '<div class="page tabbed"><div class="topbar"><p class="eyebrow" style="margin:0">' + all.length + ' flowers</p>' + meBtn() + '</div><h1>Garden</h1>' +
@@ -633,9 +652,30 @@ V.scan = () => {
     '<div class="stack-b"><div class="bar"><span></span></div><button class="tl" style="align-self:center" data-act="afterScan">Skip</button></div></div>';
 };
 V.plate = () => '<div class="page flow">' + flowBar(1, null) + '<h1>Here\'s what\'s on your plate.</h1>' +
-  '<div class="photoframe">' + photoHTML() + '</div>' + mixBar(true, s.fixOpen) +
+  '<div class="photoframe">' + photoHTML() + '</div>' + mixBar(true, s.fixOpen) + (s.fixOpen ? foodEditor() : '') +
   '<div class="note">' + friend('sprout', 34) + '<span>Roughly how your plate splits up. Not exact amounts.</span></div>' +
-  '<div class="stack-b">' + btn('Looks right', 'afterPlate') + btn(s.fixOpen ? 'Done' : 'Not quite? Fix it', 'fixOpen', undefined, 'quiet') + '</div></div>';
+  '<div class="stack-b">' + btn(s.fixOpen ? 'Save and continue' : 'Looks right', 'afterPlate') + (s.fixOpen ? '' : btn('Not quite? Fix it', 'fixOpen', undefined, 'quiet')) + '</div></div>';
+
+// In a hurry: one sentence, one tap
+V.quick = () => {
+  const fam = familiar(), same = fam && s.yday && s.yday.feel === 'energized';
+  const F = [['leafy', 'greens'], ['beanie', 'chicken'], ['bounce', 'then the rest']];
+  return '<div class="page flow"><div class="flowbar"><span style="width:40px"></span><span class="fine" style="font-weight:800">Quick tip</span><button class="iconbtn" data-act="closeFlow" aria-label="Close">' + ICON.close + '</button></div>' +
+    (fam ? '<div class="note">' + friend('sprout', 40, { mood: 'excited' }) + '<span><b>' + fam[0] + '</b> ' + fam[1] + '</span></div>' : '') +
+    '<p class="eyebrow" style="margin-top:6px">One small thing to try</p><h1 class="display sm">' + (same ? 'Same as last time: greens and chicken first.' : 'Start with the greens and chicken. Then enjoy the rest.') + '</h1>' +
+    '<div class="row" style="gap:8px;margin-top:6px">' + F.map((f, i) => '<span class="pill">' + friend(f[0], 26) + (i + 1) + '. ' + f[1] + '</span>').join('') + '</div>' +
+    '<div class="row" style="gap:18px;margin-top:6px">' + textLink('Why this order?', 'go', 'order') + textLink('Fix foods', 'fixFromQuick') + '</div>' +
+    '<div class="stack-b">' + btn('Got it', 'eatQuick') + '<p class="fine" style="text-align:center">I\'ll plant your flower in the background.</p></div></div>';
+};
+
+// Day 2: Sprout recognises the bowl and brings yesterday in
+V.familiar = () => {
+  const fam = familiar();
+  return '<div class="page flow">' + flowBar(2, 'plate') + '<div style="text-align:center;margin-top:10px">' + friend('sprout', 120, { anim: true, mood: 'excited' }) + '</div>' +
+    '<h1 style="text-align:center">' + fam[0] + '</h1><p class="lead" style="text-align:center">' + fam[1] + '</p>' +
+    '<div class="tcard" style="justify-content:center;gap:10px">' + flowerSVG(TODAY.kinds, 64, { seed: 9, spread: 300, cy: 100, center: s.yday.feel || 'none', centerScale: 1.4 }) + '<span class="small"><b>Yesterday</b><br>' + (akOf(s.yday) ? 'Ate it ' + ORDER_TXT[akOf(s.yday)] : 'Planned ' + ORDER_TXT[s.yday.planned]) + (s.yday.feel ? ' · felt ' + FEEL_SAY[s.yday.feel] : '') + '</span></div>' +
+    '<div class="stack-b">' + btn('Keep it the same', 'keepSame') + btn('Try a different order', 'tryDiff', undefined, 'tonal') + '</div></div>';
+};
 
 V.tip = () => {
   const F = [['leafy', 'lettuce, pico'], ['beanie', 'chicken, beans'], ['bounce', 'rice, avocado']];
@@ -648,18 +688,14 @@ V.tip = () => {
 };
 
 V.order = () => {
-  const LINES = {
-    leafy: 'Leafy and Beanie first can make the rise gentler. Bounce still brings all its energy, just a little later.',
-    beanie: 'Beanie first already softens things. Leafy at the very start would soften it a bit more.',
-    bounce: 'Bounce first makes a quicker, taller rise. How might you feel after?'
-  };
   const moved = anim ? anim.moved : [];
-  return '<div class="page flow">' + flowBar(2, s.mode === 'curious' ? 'plate' : 'tip') + '<h1>Who goes first?</h1>' +
+  const back = s.mode === 'curious' ? (familiar() ? 'familiar' : 'plate') : 'quick';
+  return '<div class="page flow">' + flowBar(2, back) + '<h1>What happens if we change the order?</h1><p class="lead" style="margin-top:-2px">The same food can lead to different blood sugar responses. Let\'s see how.</p>' +
     '<div class="chart">' + chartSVG(s.order, s.prev) +
     '<div class="slots on-chart" id="slots">' + s.order.map((k, i) => '<div class="slot" data-slot="' + i + '"><small>' + (i + 1) + '</small><button class="tok' + (s.picked === i ? ' sel' : '') + (moved.includes(k) ? ' hopnow' : '') + '" data-tok="' + i + '" aria-label="' + NAMES[k] + ', eaten ' + ['first', 'second', 'third'][i] + '. Drag, or tap then tap another to swap.">' + friend(k, 54, { anim: true, mood: (k === 'bounce' && i === 0) || moved.includes(k) ? 'excited' : 'happy' }) + '<span>' + NAMES[k] + '</span></button></div>').join('') + '</div>' +
-    '<div class="row fine" style="justify-content:center;gap:14px;margin-top:8px"><span>━ ' + ORDER_TXT[s.order[0]] + '</span><span>┅ ' + (s.swapped ? 'before' : 'Sprout\'s pick') + '</span></div>' +
-    '<details class="how" style="text-align:center"><summary style="justify-content:center">Illustrative, not your data</summary><p class="fine">Everyone responds differently. Precise, personal curves would need a continuous glucose monitor (CGM) and a model tuned to you.</p></details></div>' +
-    '<div class="note">' + friend('sprout', 34, { mood: 'curious' }) + '<span>' + (s.swapped ? LINES[s.order[0]] : 'Drag a friend to a new spot and watch the hills change.') + '</span></div>' +
+    '<div class="row fine" style="justify-content:center;gap:14px;margin-top:8px"><span>━ your order</span><span>┅ ' + (s.prevLabel || (s.swapped ? 'before' : 'Sprout\'s pick')) + '</span></div>' +
+    '<details class="how" style="text-align:center"><summary style="justify-content:center">Illustration, not your measurement</summary><p class="fine">Everyone responds differently. Precise, personal curves would need a continuous glucose monitor (CGM) and a model tuned to you.</p></details></div>' +
+    '<div class="note">' + friend('sprout', 34, { mood: 'curious' }) + '<span>' + (s.swapped ? orderLine(s.order) : 'Drag a friend to a new spot and watch the curve change.') + '</span></div>' +
     '<div class="stack-b">' + btn('I\'ll try ' + ORDER_TXT[s.order[0]], 'eat', 'explore') + '<button class="tl" style="align-self:center" data-act="eat" data-arg="myway">Just eat it my way</button></div></div>';
 };
 
@@ -680,9 +716,25 @@ function sheetHTML() {
     const CTX = ['Short on sleep', 'Busy morning', 'Had coffee', 'Worked out'];
     return '<div class="sheet-wrap" data-act="closeSheet"><div class="sheet" role="dialog" aria-label="Afternoon check-in"><i class="grab"></i><div class="row" style="align-items:center;flex-wrap:nowrap;gap:12px">' + flowerSVG(TODAY.kinds, 72, { seed: 9, spread: 300, cy: 100, center: s.feel || 'none', centerScale: 1.4 }) + '<div><p class="eyebrow" style="margin:0">3:05 pm</p><h2 style="margin:0">How\'s your afternoon?</h2></div></div>' +
       '<p class="section">How did you end up eating?</p><div class="chips">' + A.map((a) => '<button class="chip sm' + (s.actual === a[0] ? ' on' : '') + '" data-act="actual" data-arg="' + a[0] + '" aria-pressed="' + (s.actual === a[0]) + '">' + a[1] + '</button>').join('') + '</div>' +
+      (s.actual === 'other' ? '<div class="inset"><div class="chips">' + ['Bounce first', 'Beanie first', 'Leafy first', 'Only ate part of it'].map((o) => '<button class="chip sm' + (s.otherOrder === o ? ' on' : '') + '" data-act="otherOrder" data-arg="' + o + '">' + o + '</button>').join('') + '</div><input id="otherNote" class="field" placeholder="Or describe it in a few words" value="' + esc(s.otherNote) + '" maxlength="80"></div>' : '') +
+      (s.goals.includes('full') ? '<p class="section">How full do you feel?</p><div class="chips">' + ['Still hungry', 'Just right', 'Too full'].map((o) => '<button class="chip sm' + (s.fullness === o ? ' on' : '') + '" data-act="fullness" data-arg="' + o + '">' + o + '</button>').join('') + '</div>' : '') +
       '<p class="section">How do you feel since lunch?</p><div class="feel4">' + Object.keys(FEEL).map((f) => '<button class="' + (s.feel === f ? 'on' : '') + '" data-act="feel" data-arg="' + f + '" aria-pressed="' + (s.feel === f) + '">' + feelIcon(f, 38) + FEEL[f] + '</button>').join('') + '</div>' +
       '<p class="section">Anything else today? <span class="muted">Optional</span></p><div class="chips">' + CTX.map((c) => '<button class="chip sm' + (s.ctx.includes(c) ? ' on' : '') + '" data-act="ctx" data-arg="' + c + '" aria-pressed="' + s.ctx.includes(c) + '">' + c + '</button>').join('') + '</div>' +
       '<div class="stack" style="margin-top:16px">' + (s.feel ? btn('Save', 'saveCheckin') : '<button class="b primary" disabled>Pick a feeling to save</button>') + '</div></div></div>';
+  }
+  if (s.sheet === 'lunch') {
+    const all = gardenList(), f = all[s.lunchIdx];
+    if (!f) return '';
+    const D = patternData(all), rd = rowDefs(s.pview).find((r) => r[2](f));
+    const peers = rd ? D.counted.filter(rd[2]) : [];
+    const cnt = {}; peers.forEach((l) => { cnt[l.feel] = (cnt[l.feel] || 0) + 1; });
+    const major = Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a])[0];
+    let read = '';
+    if (rd && peers.length >= 3) read = f.feel === major ? 'Like most ' + rd[0] + ' lunches (' + cnt[major] + ' of ' + peers.length + '), this one left you ' + FEEL_SAY[f.feel] + '.' : 'Most ' + rd[0] + ' lunches left you ' + FEEL_SAY[major] + ' (' + cnt[major] + ' of ' + peers.length + '). This one felt ' + FEEL_SAY[f.feel] + '. What was different that day?';
+    const noted = f.ctx.length ? 'That day you noted: ' + esc(f.ctx.join(', ').toLowerCase()) + '.' : 'Nothing else was noted that day.';
+    return '<div class="sheet-wrap" data-act="closeSheet"><div class="sheet" role="dialog" aria-label="Lunch detail"><i class="grab"></i>' + memoryCard(f) +
+      (read ? '<div class="note" style="margin-top:12px">' + friend('sprout', 34, { mood: 'curious' }) + '<span>' + read + ' ' + noted + '</span></div>' : '<p class="fine" style="margin-top:10px">' + noted + '</p>') +
+      '<div class="stack" style="margin-top:14px">' + btn('Close', 'closeSheet', undefined, 'tonal') + '</div></div></div>';
   }
   return '';
 }
@@ -702,11 +754,25 @@ const ACT = {
   closeSheet: () => { s.sheet = null; renderChrome(); },
   mode: (a) => { s.mode = a; renderChrome(); },
   sample: () => { if (photo) URL.revokeObjectURL(photo); photo = null; startFlow(); },
-  afterScan: () => { s.fixOpen = false; go('plate'); },
-  afterPlate: () => go(s.mode === 'curious' ? 'order' : 'tip'),
-  fixOpen: () => { s.fixOpen = !s.fixOpen; render(); },
+  afterScan: () => {
+    s.fixOpen = false;
+    if (s.mode === 'hurry') return go('quick');
+    if (s.mode === 'friends') { s.planned = 'myway'; s.actual = null; s.feel = null; s.ctx = []; s.bloom = false; const fam = familiar(); go('today'); return toast((fam ? 'Our burrito bowl is back. ' : '') + 'Saved quietly. Enjoy lunch together.'); }
+    go('plate');
+  },
+  fixFromQuick: () => { s.fixOpen = true; go('plate'); const ed = document.querySelector('.editor'); if (ed) ed.scrollIntoView({ block: 'center' }); },
+  eatQuick: () => { s.planned = 'leafy'; s.actual = null; s.feel = null; s.ctx = []; s.bloom = false; go('today'); toast('Planted in the background. I\'ll check in around 3 pm.'); },
+  keepSame: () => { const k = akOf(s.yday) || s.yday.planned; s.order = (ORDER_OF[k] || ORDER_OF.bounce).slice(); ACT.eat(ORDER_OF[k] ? 'explore' : 'myway'); },
+  tryDiff: () => { const k = akOf(s.yday) || s.yday.planned; s.prev = (ORDER_OF[k] || ORDER_OF.bounce).slice(); s.order = s.prev.slice(); s.prevLabel = 'yesterday'; s.swapped = false; go('order'); },
+  amt: (a) => { const [i, d] = a.split(':').map(Number); const f = s.foods[i]; f.amt += d; if (f.amt < 1) s.foods.splice(i, 1); if (f.amt > 3) f.amt = 3; render(); },
+  addFood: (a) => { const f = ADDABLE.find((x) => x[0] === a); if (f) s.foods.push({ name: f[0], kind: f[1], amt: 1 }); render(); },
+  otherOrder: (a) => { s.otherOrder = s.otherOrder === a ? null : a; renderChrome(); },
+  fullness: (a) => { s.fullness = s.fullness === a ? null : a; renderChrome(); },
+  lunch: (a) => { s.lunchIdx = +a; s.sheet = 'lunch'; renderChrome(); },
+  afterPlate: () => { s.fixOpen = false; if (s.mode === 'hurry') return go('quick'); go(familiar() ? 'familiar' : 'order'); },
+  fixOpen: () => { s.fixOpen = !s.fixOpen; render(); const ed = document.querySelector('.editor'); if (ed) ed.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' }); },
   tipOpen: () => { s.tipOpen = true; render(); },
-  eat: (a) => { s.planned = a === 'myway' ? 'myway' : (a === 'explore' ? s.order[0] : 'leafy'); s.actual = null; s.feel = null; s.ctx = []; s.bloom = false; go('flower'); },
+  eat: (a) => { s.planned = a === 'myway' ? 'myway' : (a === 'explore' ? s.order[0] : 'leafy'); s.actual = null; s.feel = null; s.ctx = []; s.otherOrder = null; s.otherNote = ''; s.fullness = null; s.bloom = false; go('flower'); },
   checkinToggle: () => { s.checkin = !s.checkin; render(); },
   finishFlow: () => { go('today'); toast(s.checkin ? 'Planted. I\'ll check in around 3 pm.' : 'Planted in your garden.'); },
   closeFlow: () => go('today'),
@@ -726,15 +792,44 @@ const ACT = {
   week: (a) => { s.week = +a; s.sel = null; render(); },
   why: () => { s.why = !s.why; render(); }
 };
-function startFlow() { s.order = ['bounce', 'beanie', 'leafy']; s.prev = ['leafy', 'beanie', 'bounce']; s.swapped = false; s.tipOpen = false; go('scan'); }
+const ORDER_OF = { leafy: ['leafy', 'beanie', 'bounce'], beanie: ['beanie', 'leafy', 'bounce'], bounce: ['bounce', 'beanie', 'leafy'] };
+function familiar() {
+  const y = s.yday;
+  if (!y || s.day !== 2) return null;
+  const sleep = y.ctx.includes('Short on sleep'), k = akOf(y) || y.planned;
+  const how = ['mixed', 'other', 'myway'].includes(k) ? 'your way' : ORDER_TXT[k];
+  if (y.feel === 'sleepy' && sleep) return ['Oh, we know this bowl!', 'You felt sleepy yesterday, but you were short on sleep too. I\'m curious how today will feel.'];
+  if (y.feel === 'sleepy') return ['Our burrito bowl is back.', 'You felt a bit sleepy after it yesterday (' + how + '). Keep it the same, or try a different order and compare?'];
+  if (y.feel === 'energized') return ['Our burrito bowl is back!', 'You felt pretty energized last time, eating it ' + how + '. Want to try it the same way today?'];
+  if (y.feel === 'calm') return ['Our burrito bowl is back!', 'You felt calm after it last time. Same way again, or a small experiment?'];
+  return ['Our burrito bowl is back.', 'It felt just okay last time. We could keep it, or try a different order and compare.'];
+}
+function orderLine(o) {
+  const b = o.indexOf('bounce'), l = o.indexOf('leafy'), be = o.indexOf('beanie');
+  if (b === 0) return 'Bounce first means the carbs arrive on an empty stomach, so the rise tends to come quicker and taller.';
+  if (b === 2) return l < be ? 'Leafy, then Beanie, then Bounce: fibre and protein go first, so the rise is likely the gentlest of these.' : 'Beanie, then Leafy, then Bounce: protein and fibre go first, so the rise is likely gentle too.';
+  return NAMES[o[0]] + ' first softens the start a little. ' + NAMES[o[2]] + ' still comes after Bounce, so moving it ahead could soften the rise more.';
+}
+function startFlow() { s.order = ['bounce', 'beanie', 'leafy']; s.prev = ['leafy', 'beanie', 'bounce']; s.prevLabel = null; s.swapped = false; s.tipOpen = false; s.fixOpen = false; s.foods = defaultFoods(); go('scan'); }
 
-const PARTS = [['bounce', 'rice', 35], ['beanie', 'chicken, beans', 30], ['leafy', 'lettuce, pico', 25], ['butter', 'avocado', 10]];
+function getParts() {
+  const kinds = ['bounce', 'beanie', 'leafy', 'butter'];
+  const tot = s.foods.reduce((a, f) => a + f.amt, 0) || 1;
+  return kinds.map((k) => { const fs = s.foods.filter((f) => f.kind === k); const sum = fs.reduce((a, f) => a + f.amt, 0); return [k, fs.map((f) => f.name.toLowerCase()).join(', '), Math.round(sum / tot * 100)]; }).filter((p) => p[2] > 0);
+}
 function mixBar(withFriends, fixing) {
+  const P = getParts();
   let at = 0;
-  const segs = PARTS.map((p) => '<i style="flex:' + p[2] + ';background:' + C[p[0]] + '"></i>').join('');
-  const riders = withFriends ? PARTS.map((p, k) => { const mid = at + p[2] / 2; at += p[2]; return '<div class="rider pop" style="left:' + Math.min(91, Math.max(9, mid)) + '%;animation-delay:' + (0.15 + k * 0.15) + 's">' + friend(p[0], 46, { anim: true, mood: k === 0 ? 'excited' : 'happy' }) + '</div>'; }).join('') : '';
-  const legend = '<div class="mixleg">' + PARTS.map((p) => '<span><i style="background:' + C[p[0]] + '"></i><b>' + NAMES[p[0]] + '</b> ' + p[1] + '</span>').join('') + '</div>';
-  return '<div class="mix' + (withFriends ? ' tall' : '') + '">' + riders + '<div class="mixbar' + (fixing ? ' fixing' : '') + '">' + segs + '</div></div>' + legend;
+  const segs = P.map((p) => '<i style="flex:' + p[2] + ';background:' + C[p[0]] + '"></i>').join('');
+  const riders = withFriends ? P.map((p, k) => { const mid = at + p[2] / 2; at += p[2]; return '<div class="rider' + (fixing ? '' : ' pop') + '" style="left:' + Math.min(91, Math.max(9, mid)) + '%;animation-delay:' + (0.15 + k * 0.15) + 's">' + friend(p[0], 46, { anim: true, mood: k === 0 ? 'excited' : 'happy' }) + '</div>'; }).join('') : '';
+  const legend = '<div class="mixleg">' + P.map((p) => '<span><i style="background:' + C[p[0]] + '"></i><b>' + NAMES[p[0]] + '</b> ' + esc(p[1]) + '</span>').join('') + '</div>';
+  return '<div class="mix' + (withFriends ? ' tall' : '') + '">' + riders + '<div class="mixbar">' + segs + '</div></div>' + legend;
+}
+function foodEditor() {
+  return '<div class="tcard col pop editor"><p class="eyebrow">Fix what I saw</p>' + s.foods.map((f, i) => '<div class="erow"><i style="background:' + C[f.kind] + '"></i><span class="grow">' + esc(f.name) + '</span>' +
+    '<button class="step" data-act="amt" data-arg="' + i + ':-1" aria-label="Less ' + esc(f.name) + '">−</button><span class="amt">' + AMT[f.amt - 1] + '</span><button class="step" data-act="amt" data-arg="' + i + ':1" aria-label="More ' + esc(f.name) + '">+</button></div>').join('') +
+    '<p class="section" style="margin:10px 0 6px">Add missing food</p><div class="chips">' + ADDABLE.filter((a) => !s.foods.some((f) => f.name === a[0])).map((a, i) => '<button class="chip sm" data-act="addFood" data-arg="' + a[0] + '">+ ' + a[0] + '</button>').join('') + '</div>' +
+    '<p class="fine" style="margin-top:8px">Tap − on Small to remove a food. Your fixes help me learn your plates.</p></div>';
 }
 const POS = [58, 165, 272], BASE = 178;
 function bump(k, i) {
@@ -759,7 +854,7 @@ function chartPaths(P) {
 function chartSVG(order, prev) {
   const p = chartPaths(paramsOf(order)), q = chartPaths(paramsOf(prev));
   return '<svg viewBox="0 0 330 200" width="330" height="200" style="width:100%;height:auto;aspect-ratio:330/200" role="img" aria-label="Illustrative rise after eating for ' + ORDER_TXT[order[0]] + '; the dashed line is the comparison">' +
-    '<text x="2" y="14" font-size="11" fill="#55555B" font-weight="700">how high things rise (illustrative)</text>' +
+    '<text x="2" y="14" font-size="11" fill="#55555B" font-weight="700">Blood sugar response · illustration</text>' +
     order.map((k) => '<path id="h-' + k + '" d="' + p[k] + '" fill="' + C[k] + '" opacity=".55"/>').join('') +
     '<path id="t-prev" d="' + q.total + '" fill="none" stroke="#8A8A90" stroke-width="2" stroke-dasharray="5 6"/>' +
     '<path id="t-cur2" d="' + p.total + '" fill="none" stroke="#FBF7EF" stroke-width="9" stroke-linecap="round" opacity=".8"/><path id="t-cur" d="' + p.total + '" fill="none" stroke="#2A2A2E" stroke-width="3.2" stroke-linecap="round"/>' +
@@ -827,25 +922,30 @@ function patternData(list) {
   return { done, counted, aside: done.length - counted.length, beds: ['leafy', 'mixed', 'bounce'].map((o) => ({ o, g: by(o), e: by(o).filter((l) => l.feel === 'energized').length })) };
 }
 
+function rowDefs(pview) {
+  const share = (l) => { const f = l.kinds.filter((k) => NAMES[k]); return f.filter((k) => k === 'bounce').length / Math.max(f.length, 1); };
+  return pview === 'plate'
+    ? [['More Leafy + Beanie', 'leafy', (l) => share(l) <= 0.25], ['Balanced plate', 'beanie', (l) => share(l) > 0.25 && share(l) < 0.5], ['More Bounce', 'bounce', (l) => share(l) >= 0.5]]
+    : [['Leafy first', 'leafy', (l) => l.order === 'leafy'], ['All mixed', 'beanie', (l) => l.order === 'mixed'], ['Bounce first', 'bounce', (l) => l.order === 'bounce']];
+}
 function patterns(list) {
   const D = patternData(list);
   if (!s.later) return '<div style="text-align:center;margin-top:16px">' + friend('sprout', 120, { anim: true, mood: 'curious' }) + '</div><div class="find" style="text-align:center"><h2>Patterns are still seeds</h2><p class="lead">' + D.counted.length + ' lunches with a check-in so far. I\'ll need a few weeks before I can spot anything that isn\'t chance.</p></div>';
   const top = D.beds[0];
   const mini = (g, sz) => g.map((l, i) => flowerSVG(l.kinds, sz, { lite: true, seed: i * 5 + 1, center: l.feel, centerScale: 1.4 })).join('');
   const FE = ['energized', 'calm', 'okay', 'sleepy'];
-  const share = (l) => { const f = l.kinds.filter((k) => NAMES[k]); return f.filter((k) => k === 'bounce').length / Math.max(f.length, 1); };
-  const ROWS = s.pview === 'plate'
-    ? [['More Leafy + Beanie', 'leafy', (l) => share(l) <= 0.25], ['Balanced plate', 'beanie', (l) => share(l) > 0.25 && share(l) < 0.5], ['More Bounce', 'bounce', (l) => share(l) >= 0.5]]
-    : [['Leafy first', 'leafy', (l) => l.order === 'leafy'], ['All mixed', 'beanie', (l) => l.order === 'mixed'], ['Bounce first', 'bounce', (l) => l.order === 'bounce']];
+  const ROWS = rowDefs(s.pview);
   const rows = ROWS.map((r) => { const g = D.counted.filter(r[2]); return { label: r[0], icon: r[1], g, cells: FE.map((f) => g.filter((l) => l.feel === f)) }; });
-  const cell = (ls, n) => { const a = n ? ls.length / n : 0; return '<div class="mcell" style="background:rgba(47,93,70,' + (0.04 + a * 0.32).toFixed(2) + ')">' + ls.map((l, i) => flowerSVG(l.kinds, 24, { lite: true, seed: i * 5 + 1, center: l.feel, centerScale: 1.5 })).join('') + (ls.length ? '<i>' + ls.length + '</i>' : '') + '</div>'; };
+  const cell = (ls, n) => { const a = n ? ls.length / n : 0; return '<div class="mcell" style="background:rgba(47,93,70,' + (0.04 + a * 0.32).toFixed(2) + ')">' + ls.map((l, i) => '<button class="mfl" data-act="lunch" data-arg="' + list.indexOf(l) + '" aria-label="' + esc(l.day + ' ' + l.meal) + '">' + flowerSVG(l.kinds, 24, { lite: true, seed: i * 5 + 1, center: l.feel, centerScale: 1.5 }) + '</button>').join('') + (ls.length ? '<i>' + ls.length + '</i>' : '') + '</div>'; };
   const grid = '<div class="matrix"><div></div>' + FE.map((f) => '<div class="mhead">' + feelIcon(f, 24) + FEEL[f] + '</div>').join('') +
     rows.map((r) => '<div class="mrow"><span>' + r.label + '<small>' + r.g.length + ' lunches</small></span></div>' + r.cells.map((c) => cell(c, r.g.length)).join('')).join('') + '</div>';
   const reading = rows.filter((r) => r.g.length >= 3).map((r) => { let m = 0; r.cells.forEach((c, k) => { if (c.length > r.cells[m].length) m = k; }); return r.label + ' leans <b>' + FEEL_SAY[FE[m]] + '</b> (' + r.cells[m].length + ' of ' + r.g.length + ')'; }).join(' · ');
-  let out = '<div class="find"><h2>On ' + top.e + ' of ' + top.g.length + ' Leafy-first days, you felt energized afterwards.</h2>' +
+  const r0 = rows[0], e0 = r0.cells[0].length;
+  const head = s.pview === 'plate' ? 'On ' + e0 + ' of ' + r0.g.length + ' lunches with more Leafy + Beanie, you felt energized afterwards.' : 'On ' + e0 + ' of ' + r0.g.length + ' Leafy-first days, you felt energized afterwards.';
+  let out = '<div class="find"><h2>' + head + '</h2>' +
     '<div class="seg" style="margin:10px 0 8px">' + [['order', 'How I ate'], ['plate', 'What I ate']].map((v) => '<button class="' + (s.pview === v[0] ? 'on' : '') + '" data-act="pview" data-arg="' + v[0] + '">' + v[1] + '</button>').join('') + '</div>' + grid +
     '<p class="small" style="margin-top:10px">' + reading + '</p>' +
-    '<details class="how"><summary>How to read this</summary><p class="small muted">Each little flower is one lunch: petals show what was on the plate, the center shows how you felt. Darker squares hold more of that row\'s lunches. n = ' + D.counted.length + ' · ' + D.aside + ' set aside after short sleep · pattern strength: seedling. A pattern in your notes, not proof.</p></details></div>' +
+    '<details class="how"><summary>How to read this</summary><p class="small muted">Each little flower is one lunch: petals show what was on the plate, the center shows how you felt. Darker squares hold more of that row\'s lunches. Tap any little flower to see that day. n = ' + D.counted.length + ' · ' + D.aside + ' set aside after short sleep · pattern strength: seedling. A pattern in your notes, not proof.</p></details></div>' +
     '<button class="ghost" data-act="why" style="' + (s.why ? 'background:#2A2A2E;color:#fff' : '') + '">What else might explain this?</button>';
   if (s.why) {
     const rowFor = (label, pred) => { const g = D.counted.filter(pred); return { label, n: g.length, e: g.filter((l) => l.feel === 'energized').length }; };
@@ -938,6 +1038,7 @@ screenEl.addEventListener('keydown', (e) => {
   if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('g[data-act]')) { e.preventDefault(); ACT[e.target.dataset.act](e.target.dataset.arg); }
   if (e.key === 'Escape' && s.sheet) ACT.closeSheet();
 });
+screenEl.addEventListener('input', (e) => { if (e.target.id === 'otherNote') s.otherNote = e.target.value; });
 screenEl.addEventListener('change', (e) => {
   const inp = e.target.closest('input[type=file]');
   if (!inp || !inp.files || !inp.files[0]) return;
@@ -952,7 +1053,7 @@ function render() {
   clearTimeout(timer);
   app.innerHTML = V[s.screen]();
   renderChrome();
-  if (s.screen === 'scan') timer = setTimeout(() => { if (s.screen === 'scan') ACT.afterScan(); }, 3300);
+  if (s.screen === 'scan') timer = setTimeout(() => { if (s.screen === 'scan') ACT.afterScan(); }, s.mode === 'curious' ? 3300 : 1800);
   if (s.screen === 'order' && anim) { if (!reduce) animateChart(anim.from, s.order); anim = null; }
   if (s.bloom && s.screen === 'today') s.bloom = false;
   window.claude?.hot?.snapshot?.(() => Object.assign({}, s, { toast: null, sheet: null }));
