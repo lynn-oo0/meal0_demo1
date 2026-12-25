@@ -558,6 +558,7 @@ V.today = () => {
   const head = hero('<div class="topbar"><p class="eyebrow" style="margin:0">' + DAYNAME() + '</p>' + meBtn() + '</div>' +
     '<div class="row" style="align-items:flex-end;flex-wrap:nowrap;gap:10px"><div class="grow"><h1 class="display sm">' + title + '</h1><p class="lead" style="margin:6px 0 0">' + sub + '</p></div>' + friend('sprout', 76, { anim: true, mood: s.ypick ? 'excited' : 'happy' }) + '</div>');
   let cards = '';
+  let yCard = '';
   // today's meal: start it, or show its flower
   if (!s.planned) {
     const t2 = s.day === 2 ? ['Same lunch again?', 'Try it again, or try something new.'] : (s.day === 3 ? ['Snap your plate', 'Keep the experiment going.'] : ['Snap your plate', 'I\'ll find one small thing to try.']);
@@ -572,9 +573,10 @@ V.today = () => {
     let panel = '<p class="fine" style="text-align:center;margin:6px 0 0">Tap the petals or the center</p>';
     if (s.ypick === 'petals') panel = '<div class="inset pop">' + mixBar(false) + '<p class="fine" style="margin-top:8px">Ate it ' + (yate || ORDER_TXT[y.planned] + ' (planned)') + '</p></div>';
     if (s.ypick === 'felt') panel = '<div class="inset pop row" style="align-items:center;flex-wrap:nowrap">' + (y.feel ? feelIcon(y.feel, 40) + '<span class="small"><b>Felt ' + yfelt + '</b> · 3:05 pm' + (y.ctx.length ? '<br><span class="muted">' + esc(y.ctx.join(' · ')) + '</span>' : '') + '</span>' : '<span class="small">No check-in yesterday.</span>') + '</div>';
-    cards += '<div class="tcard col"><p class="eyebrow">Yesterday · burrito bowl</p><div style="position:relative;width:170px;margin:0 auto">' +
-      '<button data-act="ypick" data-arg="petals" aria-label="See what was on the plate" class="' + (s.ypick ? '' : 'nudge') + '" style="border:0;background:none;padding:0;display:block;border-radius:50%">' + flowerSVG(TODAY.kinds, 170, { seed: 9, spread: 300, cy: 100, center: y.feel || 'none', centerScale: 1.3 }) + '</button>' +
+    yCard = '<div class="tcard col"><p class="eyebrow">Yesterday · burrito bowl</p><div style="position:relative;width:146px;margin:-4px auto -6px">' +
+      '<button data-act="ypick" data-arg="petals" aria-label="See what was on the plate" class="' + (s.ypick ? '' : 'nudge') + '" style="border:0;background:none;padding:0;display:block;border-radius:50%">' + flowerSVG(TODAY.kinds, 146, { seed: 9, spread: 300, cy: 100, center: y.feel || 'none', centerScale: 1.3 }) + '</button>' +
       '<button data-act="ypick" data-arg="felt" aria-label="See how you felt" style="position:absolute;left:50%;top:50%;width:50px;height:50px;margin:-25px 0 0 -25px;border-radius:50%;border:' + (s.ypick === 'felt' ? '2px dashed var(--green)' : '0') + ';background:transparent">' + (s.ypick ? '' : '<span class="ping"></span>') + '</button></div>' + panel + '</div>';
+    cards = yCard + cards;
     cards += '<button class="row-card" data-act="jumpLater"><span class="grow"><b>How it\'s going</b><small>See your patterns · demo jumps three weeks ahead</small></span>' + ICON.chev + '</button>';
   }
   if (s.day === 3) {
