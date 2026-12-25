@@ -212,6 +212,10 @@ svg.a-butter .ey,svg.a-leafy .ey{animation:none}
 @media(prefers-reduced-motion:reduce){svg.chr,svg.chr .lf,svg.chr .ey,.walker,.hopnow,.peek,.shrink{animation:none!important}.wake .ey-o{opacity:1}.wake .ey-c{opacity:0}}
 
 /* ===== v5 system: clear, fresh, grown-up ===== */
+.sheet-wrap.stay,.sheet-wrap.stay .sheet{animation:none}
+.chip,.feel4 button,.m2,.sel,.b,.row-card,.tab,.iconbtn,.tl{transition:transform .12s ease,background-color .15s,border-color .15s,color .15s;-webkit-tap-highlight-color:transparent}
+.chip:active,.feel4 button:active,.m2:active,.sel:active,.b:active,.row-card:active,.iconbtn:active,.tl:active{transform:scale(.96)}
+@media(prefers-reduced-motion:reduce){.chip:active,.feel4 button:active,.m2:active,.sel:active,.b:active,.row-card:active,.iconbtn:active,.tl:active{transform:none}}
 @media(max-width:500px){
  .hero{padding-top:calc(4px + env(safe-area-inset-top))}
  .page{padding-top:calc(6px + env(safe-area-inset-top))}
@@ -901,10 +905,18 @@ app.addEventListener('pointercancel', (e) => endDrag(e, true));
 /* ---------- chrome & render ---------- */
 const screenEl = document.querySelector('.screen');
 const chrome = document.getElementById('chrome');
+let shownSheet = null, shownToast = null;
 function renderChrome() {
   const tabs = TABS.includes(s.screen);
   screenEl.classList.toggle('has-tabs', tabs);
-  chrome.innerHTML = (tabs ? tabBar() : '') + sheetHTML() + (s.toast ? '<div class="toast pop" role="status">' + friend('sprout', 28) + '<span>' + s.toast + '</span></div>' : '');
+  // a sheet or toast that is already on screen updates in place: no replayed slide-in, same scroll position
+  const old = chrome.querySelector('.sheet'), keepScroll = old && s.sheet === shownSheet ? old.scrollTop : 0;
+  let sh = sheetHTML();
+  if (s.sheet && s.sheet === shownSheet) sh = sh.replace('class="sheet-wrap"', 'class="sheet-wrap stay"');
+  const toastHTML = s.toast ? '<div class="toast' + (s.toast === shownToast ? '' : ' pop') + '" role="status">' + friend('sprout', 28) + '<span>' + s.toast + '</span></div>' : '';
+  chrome.innerHTML = (tabs ? tabBar() : '') + sh + toastHTML;
+  const nw = chrome.querySelector('.sheet'); if (nw && keepScroll) nw.scrollTop = keepScroll;
+  shownSheet = s.sheet; shownToast = s.toast;
   const CLOCK = s.sheet === 'checkin' ? '3:05' : (s.later ? '12:30' : (s.day === 2 ? '12:31' : (s.planned && !s.feel && s.screen === 'today' ? '12:46' : '12:28')));
   document.getElementById('clock').textContent = CLOCK;
 }
