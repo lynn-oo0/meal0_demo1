@@ -13,7 +13,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <title>Meal Buddy prototype</title>
 <meta name="claude:search" content="A clickable iPhone prototype of Meal Buddy, a calm, grown-up food companion app. A Today tab, a centre camera button and a Garden tab: snap your lunch, see what is on your plate, drag food characters to try an eating order, and watch the meal become a watercolor flower whose center blooms from how you feel that afternoon. Serif headings, soft botanical colors, cream paper.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&family=Nunito:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600&family=Nunito:wght@400;600;700;800&display=swap">
 <style>
 :root{color-scheme:light;--ink:#2A2A2E;--muted:#55555B;--paper:#FBF7EF;--line:#EFE6D5;--green:#2F5D46;--sun:#F9D77E;--leafy:#9ED3A8;--beanie:#F7A98B;--bounce:#B5A6F2;--butter:#F9D77E;--sky:#A8CFF5}
 *{box-sizing:border-box;min-width:0}
@@ -249,7 +249,7 @@ body{font-family:Nunito,system-ui,sans-serif;color:var(--ink);background:#E6E0D4
 #app{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;padding-bottom:0;scrollbar-width:none}
 #app::-webkit-scrollbar{display:none}
 .screen.has-tabs #app{padding-bottom:92px}
-h1,h2,.display{font-family:'Source Serif 4',Georgia,serif;font-weight:600;letter-spacing:-.02em;color:var(--ink);font-optical-sizing:auto}
+h1,h2,.display{font-family:Lora,Georgia,serif;font-weight:600;letter-spacing:-.02em;color:var(--ink);font-optical-sizing:auto}
 h1{font-size:29px;line-height:1.12;margin:2px 0 6px}
 h2{font-size:20px;line-height:1.22;margin:2px 0 4px}
 .display{font-size:40px;line-height:1.04;margin:0}
@@ -316,7 +316,7 @@ h2{font-size:20px;line-height:1.22;margin:2px 0 4px}
 .find h2{font-size:21px}
 .feel4 button{border:1.5px solid var(--line);border-radius:16px;font-family:Nunito,system-ui,sans-serif;color:var(--ink)}
 .feel4 button.on{border-color:var(--green);background:#F4F7F2}
-.slot{border-color:#D8CFBE}.slot>small{font-family:'Source Serif 4',Georgia,serif;color:var(--green)}
+.slot{border-color:#D8CFBE}.slot>small{font-family:Lora,Georgia,serif;color:var(--green)}
 .ghost{border:1.5px solid var(--line);border-radius:16px;color:var(--green);font-family:Nunito,system-ui,sans-serif;background:#fff}
 .tabbar{position:absolute;left:0;right:0;bottom:0;height:84px;padding:0 44px 18px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;background:rgba(250,247,241,.95);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);z-index:30}
 .tab{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:2px;font:700 12px Nunito,system-ui,sans-serif;color:#8A938D;min-height:52px;justify-content:center}
@@ -335,6 +335,67 @@ h2{font-size:20px;line-height:1.22;margin:2px 0 4px}
 .mrow{font-size:13px}.mhead{font-size:11px}
 @keyframes fade{from{opacity:0}}@keyframes up{from{transform:translateY(100%)}}
 @media(prefers-reduced-motion:reduce){.sheet,.sheet-wrap{animation:none}}
+
+/* ===== v6 tokens: Forest, Ink, Ivory, Sage, Mist, Blush, Honey, Iris · Lora + Nunito ===== */
+:root{--green:#224D37;--ink:#183C2D;--paper:#FFFAF1;--tint:#DAEAD5;--mist:#DCEAF7;--blush:#F9DED6;--honey:#F8DB8B;--iris:#D8D7F5;--line:#ECE3D3;--muted:#5D6B63}
+body{background:#EDE6D9}
+h1,h2,.display{font-family:Lora,Georgia,serif;font-weight:500;letter-spacing:-.01em;color:var(--ink)}
+.display{font-size:38px;line-height:1.12}.display.sm{font-size:32px;line-height:1.15}
+h1{font-size:30px}h2{font-size:21px}
+.eyebrow{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.eyebrow.light{color:var(--ink)}
+.b{border-radius:14px}.b.primary{background:var(--green)}.b.primary:hover{background:var(--ink)}
+.b.tonal{background:#E6F0E2;color:var(--ink)}
+.chip{border-radius:999px;border:1px solid #DDD5C6;background:#fff}
+.chip.on{background:var(--green);border-color:var(--green)}
+.feel4 button{border:1.5px solid #EFE8DA;background:#fff;border-radius:18px;min-height:78px}
+.feel4 button.on{border-color:var(--green);background:#F2F7EF}
+.page.warm,.warm{background:linear-gradient(180deg,#FCEFE6 0%,#FFF7EC 40%,var(--paper) 75%)}
+.page.center{align-items:stretch}
+.phero{position:relative;padding:6px 20px 78px;min-height:300px;background:linear-gradient(180deg,rgba(255,250,241,.15),rgba(255,250,241,0) 40%,rgba(255,250,241,.85) 88%,var(--paper)),url(hero.jpg) center 20%/cover no-repeat}
+.phero .display{font-size:36px;max-width:72%}
+.phero .lead{color:var(--ink);opacity:.8;max-width:70%}
+.hsprite{position:absolute;right:22px;bottom:18px;width:104px;height:auto;filter:drop-shadow(0 6px 10px rgba(60,80,60,.18));animation:breathe 4s ease-in-out infinite alternate;transform-origin:50% 100%}
+.tcard.lift{margin-top:-46px;position:relative;z-index:2}
+.flbtn{border:0;background:none;padding:0;border-radius:50%;flex:none}
+.count{font-family:Nunito,system-ui,sans-serif;font-size:15px;font-weight:600;color:var(--muted);letter-spacing:0;vertical-align:middle;margin-left:6px}
+.gwrap{position:relative;margin:0 -20px}
+.gscene{position:relative;overflow:hidden;isolation:isolate}
+.gscene.view{height:430px;border-radius:0}
+.gscene.view .gworld{top:auto;bottom:-6%}
+.gworld{position:absolute;left:0;top:0;width:100%;aspect-ratio:941/1672}
+.gscene.walk{position:absolute;inset:0}
+.gscene.walk .gworld{height:100%;width:auto;aspect-ratio:941/1672;will-change:transform}
+.gbg{display:block;width:100%;height:100%;object-fit:cover;user-select:none;-webkit-user-select:none}
+.sprite{position:absolute;height:auto;pointer-events:none;filter:drop-shadow(0 5px 6px rgba(60,80,60,.2));transform-origin:50% 100%}
+.spot{position:absolute;width:var(--sz);height:var(--sz);margin:calc(var(--sz) / -2) 0 0 calc(var(--sz) / -2);border:0;border-radius:50%;background:transparent;padding:0;display:grid;place-items:center}
+.spot .ring{position:absolute;inset:14%;border-radius:50%;border:2px solid rgba(255,255,255,.85);box-shadow:0 0 14px rgba(255,255,255,.7);opacity:.0;transition:opacity .2s}
+.spot.on .ring{opacity:1}
+.spot:not(.on) .ring{animation:glow 3.2s ease-in-out infinite}
+.spot.seen .ring{border-color:rgba(248,219,139,.95)}
+.cmark{display:grid;place-items:center;filter:drop-shadow(0 2px 4px rgba(255,255,255,.8))}
+.stone{position:absolute;margin:-13px 0 0 -17px;border:0;background:none;padding:0;animation:float 2.4s ease-in-out infinite alternate}
+.walkbtn{position:absolute;right:16px;bottom:112px;z-index:3;display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;background:var(--green);color:#fff;font:800 14px Nunito,system-ui,sans-serif;padding:10px 16px;box-shadow:0 8px 18px rgba(24,60,45,.25)}
+.gcard{position:absolute;left:16px;right:16px;bottom:16px;z-index:3;display:flex;align-items:center;gap:12px;background:rgba(255,250,241,.96);border:0;border-radius:22px;padding:12px 14px;text-align:left;color:var(--ink);box-shadow:0 10px 30px rgba(24,60,45,.16)}
+.gcard b{display:block;font-family:Lora,Georgia,serif;font-size:20px;font-weight:600}
+.gcard small{display:flex;align-items:center;gap:4px;font-size:13px;color:var(--muted)}
+.stroll{position:relative;height:100%;min-height:100%;overflow:hidden}
+.strollbar{position:absolute;left:0;right:0;top:0;z-index:4;display:flex;align-items:center;justify-content:space-between;padding:calc(10px + env(safe-area-inset-top)) 16px 0}
+.pillc{background:rgba(255,250,241,.9);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:800;color:var(--ink)}
+.walkinfo{position:absolute;left:14px;right:14px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:4}
+.walkhint{margin:0 auto;width:max-content;max-width:100%;background:rgba(255,250,241,.92);border-radius:999px;padding:8px 14px;font-size:14px;font-weight:700;color:var(--ink)}
+.walkcard{background:rgba(255,250,241,.97);border-radius:22px;padding:14px 16px;box-shadow:0 10px 30px rgba(24,60,45,.18)}
+.gi.kv{align-items:flex-start}.gi.kv .k{width:108px;flex:none;font-size:14px;color:var(--muted)}.gi.kv .v{flex:1;font-size:15px}
+@keyframes glow{0%,100%{opacity:0}50%{opacity:.75}}
+@media(prefers-reduced-motion:reduce){.spot .ring,.stone,.hsprite{animation:none}.spot:not(.on) .ring{opacity:.5}}
+
+.plant{position:absolute;aspect-ratio:1;border:0;background:none;padding:0;transform:translate(-50%,-96%);transform-origin:50% 100%;animation:sway2 5s ease-in-out infinite alternate}
+.plant:nth-child(3n){animation-duration:6.2s}.plant:nth-child(4n){animation-delay:-2s}
+.plant .halo{position:absolute;left:12%;right:12%;top:4%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.95),rgba(255,255,255,0) 68%);opacity:0;transition:opacity .25s}
+.plant.on .halo,.plant.today .halo{opacity:1}
+.plant.seen svg{filter:drop-shadow(0 0 6px rgba(248,219,139,.9))}
+@keyframes sway2{from{transform:translate(-50%,-96%) rotate(-1.5deg)}to{transform:translate(-50%,-96%) rotate(1.5deg)}}
+@media(prefers-reduced-motion:reduce){.plant{animation:none}}
 </style>
 </head>
 <body>
@@ -449,7 +510,7 @@ function wcFlower(kinds, opt) {
     const rot = start + i * step + (R() - 0.5) * step * 0.5;
     const L = (58 + R() * 34) * sc, W = (24 + R() * 12) * sc * (lite ? 1.45 : 1), a = (R() - 0.5) * 16 * sc;
     const d = opt.animate ? ' class="bloom" style="animation-delay:' + ((opt.delay || 0.2) + i * 0.26).toFixed(2) + 's"' : '';
-    petals += '<g transform="translate(' + cx + ' ' + cy + ') rotate(' + rot.toFixed(1) + ')"' + (lite ? '' : ' style="mix-blend-mode:multiply"') + '><g' + d + '><path d="' + petalPath(L, W, a) + '" fill="' + c + '" fill-opacity="' + (lite ? '.78' : '.62') + '"' + (lite ? '' : ' filter="url(#' + FX() + ')"') + '/>' +
+    petals += '<g transform="translate(' + cx + ' ' + cy + ') rotate(' + rot.toFixed(1) + ')"' + (lite ? '' : ' style="mix-blend-mode:multiply"') + '><g' + d + '><path d="' + petalPath(L, W, a) + '" fill="' + c + '" fill-opacity="' + (lite ? '.66' : '.62') + '"' + (lite ? '' : ' filter="url(#' + FX() + ')"') + '/>' +
       (lite ? '' : '<path d="' + petalPath(L * 0.55, W * 0.5, a * 0.5) + '" transform="translate(' + (a * 0.3).toFixed(1) + ' ' + (-L * 0.38).toFixed(1) + ')" fill="' + c + '" fill-opacity=".38" filter="url(#' + FX() + ')"/>') + '</g></g>';
     if (!lite && opt.splatter !== false) for (let k = 0; k < 2; k++) {
       const ang = (rot - 90 + (R() - 0.5) * 40) * Math.PI / 180, dd = L + 10 + R() * 26;
@@ -493,7 +554,7 @@ const AMT = ['Small', 'Medium', 'Large'];
 function defaultFoods() { return FOODS0.map((f) => ({ name: f[0], kind: f[1], amt: f[2] })); }
 const fresh = () => ({ screen: 'welcome', goals: ['energy'], mode: 'curious', order: ['bounce', 'beanie', 'leafy'], prev: ['leafy', 'beanie', 'bounce'], swapped: false, picked: null,
   planned: null, actual: null, feel: null, ctx: [], checkin: true, fixOpen: false, tipOpen: false, pview: 'order', ypick: null, forgot: [], learn: true,
-  day: 1, later: false, yday: null, lastTab: 'today', foods: defaultFoods(), otherOrder: null, otherNote: '', fullness: null, prevLabel: null, lunchIdx: null, gTab: 'flowers', sel: null, week: 4, why: false, sheet: null, toast: null, bloom: false });
+  day: 1, later: false, yday: null, lastTab: 'today', foods: defaultFoods(), otherOrder: null, otherNote: '', fullness: null, prevLabel: null, lunchIdx: null, memIdx: null, memFrom: 'garden', sameBowl: false, newApproach: false, visited: [], walkInfo: null, gTab: 'flowers', sel: null, week: 4, why: false, sheet: null, toast: null, bloom: false });
 let s = fresh();
 let photo = null;
 let anim = null;
@@ -501,12 +562,14 @@ const TABS = ['today', 'garden', 'me'];
 const go = (screen) => { if (screen === 'today' || screen === 'garden') s.lastTab = screen; s.screen = screen; s.sheet = null; s.toast = null; render(); app.scrollTop = 0; };
 
 const plannedKey = () => s.planned || 'leafy';
-const akOf = (o) => o.actual === 'asplanned' ? (o.planned || 'leafy') : (o.actual === 'mixed' ? 'mixed' : (o.actual === 'other' ? 'other' : null));
+const akOf = (o) => (o.actual && ORDER_TXT[o.actual]) ? o.actual : null;
+const FOOD_TXT = { leafy: 'Greens first', beanie: 'Chicken first', bounce: 'Rice first', mixed: 'All mixed', myway: 'My own way', other: 'My own way' };
+const FOOD_LOW = { leafy: 'greens first', beanie: 'chicken first', bounce: 'rice first', mixed: 'it all mixed', myway: 'it your way', other: 'it your way' };
 const actualKey = () => akOf(s);
 const orderBucket = (k) => k === 'leafy' ? 'leafy' : (k === 'bounce' ? 'bounce' : 'mixed');
 function entryOf(o, day, w, isToday) {
   const k = akOf(o) || o.planned || 'leafy';
-  return { w, day, meal: TODAY.meal, kinds: TODAY.kinds, order: orderBucket(k === 'myway' || k === 'other' ? 'mixed' : k), orderText: akOf(o) ? 'ate it ' + ORDER_TXT[akOf(o)] : 'planned ' + ORDER_TXT[o.planned || 'leafy'], feel: o.feel, ctx: o.ctx || [], foods: TODAY.foods, today: !!isToday };
+  return { w, day, meal: TODAY.meal, kinds: TODAY.kinds, order: orderBucket(k === 'myway' || k === 'other' ? 'mixed' : k), orderText: akOf(o) ? FOOD_TXT[akOf(o)] : 'Planned ' + FOOD_LOW[o.planned || 'leafy'], feel: o.feel, ctx: o.ctx || [], foods: TODAY.foods, today: !!isToday };
 }
 function gardenList() {
   const base = s.later ? LUNCHES : LUNCHES.filter((l) => l.w === 1);
@@ -517,7 +580,7 @@ function gardenList() {
 }
 function snapshotYesterday() {
   if (!s.planned) s.planned = 'leafy';
-  if (!s.feel) { s.feel = 'energized'; s.actual = s.actual || 'asplanned'; }
+  if (!s.feel) { s.feel = 'energized'; s.actual = s.actual || (ORDER_TXT[s.planned] && s.planned !== 'myway' ? s.planned : 'mixed'); }
   s.yday = { planned: s.planned, actual: s.actual, feel: s.feel, ctx: s.ctx.slice(), fullness: s.fullness };
   s.planned = null; s.actual = null; s.feel = null; s.ctx = []; s.bloom = false;
 }
@@ -526,6 +589,98 @@ function photoHTML() {
   return '<svg viewBox="0 0 200 200" width="100%" height="100%" aria-label="Sample burrito bowl, illustrated"><g filter="url(#wash)" style="mix-blend-mode:multiply"><ellipse cx="72" cy="78" rx="48" ry="40" fill="#EFEAE0"/><ellipse cx="72" cy="78" rx="40" ry="32" fill="#F6F2E8"/><ellipse cx="135" cy="76" rx="38" ry="32" fill="#E2B08E"/><ellipse cx="128" cy="134" rx="40" ry="32" fill="#A8C792"/><ellipse cx="70" cy="138" rx="30" ry="24" fill="#BFD196"/><ellipse cx="100" cy="104" rx="16" ry="12" fill="#5B3F36" opacity=".5"/></g></svg>';
 }
 const say = (kind, size, text, o) => '<div class="hero-say">' + friend(kind, size, Object.assign({ anim: true }, o || {})) + '<div class="bubble pop" style="flex:1">' + text + '</div></div>';
+
+/* ---------- painted garden: spots, path, walking ---------- */
+const IMG_W = 941, IMG_H = 1672;
+const PATH = [[450, 1640], [450, 1520], [410, 1430], [330, 1350], [300, 1310], [380, 1265], [465, 1220], [410, 1160], [310, 1100], [320, 1050], [440, 1010], [560, 960], [640, 890], [610, 840], [490, 800], [395, 760], [430, 715], [560, 680], [700, 640], [760, 600], [715, 560], [590, 522], [570, 485]];
+const HOME_T = 1.6;
+const STONES = [{ x: 205, y: 1205, k: 'a' }, { x: 745, y: 830, k: 'b' }];
+const scaleAt = (y) => 0.26 + Math.max(0, Math.min(1, (y - 480) / 1160)) * 0.8;
+const pathAt = (tt) => { const i = Math.max(0, Math.min(PATH.length - 2, Math.floor(tt))), f = Math.max(0, Math.min(1, tt - i)); const a = PATH[i], b = PATH[i + 1]; return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f]; };
+function nearestT(x, y) { let best = 0, bd = 1e9; for (let tt = 0; tt <= PATH.length - 1; tt += 0.05) { const q = pathAt(tt), d = (q[0] - x) ** 2 + (q[1] - y) ** 2; if (d < bd) { bd = d; best = tt; } } return best; }
+// every lunch is planted beside the path: newest nearest to you, older ones further along
+function gardenSpots(list) {
+  const n = list.length, R = rng(23), out = [];
+  const t0 = 2.4, t1 = PATH.length - 2.2;
+  for (let k = 0; k < n; k++) {
+    const idx = n - 1 - k, tt = n > 1 ? t0 + (t1 - t0) * (k / (n - 1)) : t0;
+    const i = Math.min(PATH.length - 2, Math.floor(tt)), a = PATH[i], b = PATH[i + 1];
+    const dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy) || 1;
+    const q = pathAt(tt), side = k % 2 ? 1 : -1, sc = scaleAt(q[1]);
+    const off = (120 + R() * 50) * sc;
+    let x = q[0] + (-dy / L) * off * side, y = q[1] + (dx / L) * off * side + 10 * sc;
+    x = Math.max(60, Math.min(IMG_W - 60, x));
+    out.push({ x, y, idx, sc });
+  }
+  return out;
+}
+const pct = (x, y) => 'left:' + (x / IMG_W * 100).toFixed(2) + '%;top:' + (y / IMG_H * 100).toFixed(2) + '%';
+function spriteBox(x, y) { const sc = scaleAt(y) * 0.8, w = 246 * sc; return { l: (x - w / 2) / IMG_W * 100, tp: (y - 250 * sc) / IMG_H * 100, w: w / IMG_W * 100 }; }
+function sceneHTML(mode, list) {
+  const spots = gardenSpots(list);
+  const sel = mode === 'view' ? s.sel : (s.walkInfo && s.walkInfo.type === 'flower' ? s.walkInfo.idx : null);
+  let html = '<img class="gbg" src="garden.jpg" alt="" ' + (mode === 'walk' ? 'data-act="ground"' : '') + ' draggable="false">';
+  spots.forEach((sp) => {
+    const f = list[sp.idx], w = 230 * sp.sc;
+    html += '<button class="plant' + (sel === sp.idx ? ' on' : '') + (s.visited.includes(sp.idx) ? ' seen' : '') + (f.today ? ' today' : '') + '" style="left:' + (sp.x / IMG_W * 100).toFixed(2) + '%;top:' + (sp.y / IMG_H * 100).toFixed(2) + '%;width:' + (w / IMG_W * 100).toFixed(2) + '%;z-index:' + Math.round(sp.y) + '" data-act="spot" data-arg="' + sp.idx + '" aria-label="' + esc(f.day + ' ' + f.meal) + '">' +
+      '<i class="halo"></i><svg viewBox="0 0 200 200" width="100%" height="100%" overflow="visible" aria-hidden="true">' + wcFlower(f.kinds, { lite: true, seed: sp.idx * 7 + 3, spread: 320, cy: 70, stem: false, center: f.feel || 'none', centerScale: 1.5 }) +
+      '<path d="M100 70 C96 110 104 150 100 196" stroke="#86B28B" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M101 150 C118 136 140 136 150 144 C136 158 116 160 101 150 Z" fill="#A9CC98"/><path d="M99 168 C82 154 62 156 52 164 C66 176 86 178 99 168 Z" fill="#A9CC98"/></svg></button>';
+  });
+  if (mode === 'walk') STONES.forEach((st) => { html += '<button class="stone" style="' + pct(st.x, st.y) + ';z-index:' + st.y + '" data-act="stone" data-arg="' + st.k + '" aria-label="A pattern stone"><svg viewBox="0 0 40 30" width="38" height="28"><ellipse cx="20" cy="21" rx="16" ry="8" fill="#CFC9E2"/><ellipse cx="15" cy="18" rx="6" ry="3" fill="#fff" opacity=".6"/><path d="M30 3 l1.6 3.6 3.6 1.6 -3.6 1.6 -1.6 3.6 -1.6 -3.6 -3.6 -1.6 3.6 -1.6 Z" fill="#F8DB8B"/></svg></button>'; });
+  const hp = pathAt(walker.t || HOME_T), b = spriteBox(hp[0], hp[1]);
+  html += '<img class="sprite" id="sprite" src="sprout.png" alt="Sprout" draggable="false" style="left:' + b.l + '%;top:' + b.tp + '%;width:' + b.w + '%;z-index:' + Math.round(hp[1]) + '">';
+  return '<div class="gscene ' + mode + '" id="gscene"><div class="gworld" id="gworld">' + html + '</div></div>';
+}
+const walker = { t: HOME_T, target: null, then: null, last: 0, raf: 0, face: 1 };
+function placeSprite(bob) {
+  const sp = document.getElementById('sprite'); if (!sp) return;
+  const q = pathAt(walker.t), b = spriteBox(q[0], q[1]);
+  sp.style.left = b.l + '%'; sp.style.top = b.tp + '%'; sp.style.width = b.w + '%';
+  sp.style.transform = 'translateY(' + (-(bob || 0)) + 'px) scaleX(' + walker.face + ')'; sp.style.zIndex = Math.round(q[1]);
+  const sc = document.getElementById('gscene'), w = document.getElementById('gworld');
+  if (sc && w && sc.classList.contains('walk')) {
+    const cw = sc.clientWidth, ww = w.clientWidth, x = q[0] / IMG_W * ww;
+    w.style.transform = 'translateX(' + Math.max(cw - ww, Math.min(0, cw / 2 - x)) + 'px)';
+  }
+}
+function walkTo(tt, then) {
+  walker.target = tt; walker.then = then; cancelAnimationFrame(walker.raf);
+  if (reduce) { walker.t = tt; placeSprite(0); if (then) then(); return; }
+  walker.last = performance.now();
+  const step = (now) => {
+    const dt = Math.min(0.05, (now - walker.last) / 1000); walker.last = now;
+    const d = walker.target - walker.t, sp = 1.6 * dt;
+    const before = pathAt(walker.t)[0];
+    if (Math.abs(d) <= sp) walker.t = walker.target; else walker.t += Math.sign(d) * sp;
+    const after = pathAt(walker.t)[0]; if (Math.abs(after - before) > 0.2) walker.face = after < before ? -1 : 1;
+    placeSprite(Math.abs(Math.sin(now / 90)) * 5);
+    if (walker.t === walker.target) { placeSprite(0); const f = walker.then; walker.then = null; if (f) f(); return; }
+    walker.raf = requestAnimationFrame(step);
+  };
+  walker.raf = requestAnimationFrame(step);
+}
+function walkInfoHTML() {
+  const wi = s.walkInfo;
+  if (!wi) return '<p class="walkhint">Tap a flower and Sprout will walk you there.</p>';
+  const list = gardenList();
+  if (wi.type === 'flower') {
+    const f = list[wi.idx];
+    const line = f.feel ? (f.day + '\'s ' + f.meal.toLowerCase() + '. You ate ' + (f.orderText ? f.orderText.toLowerCase().replace('planned ', 'it as planned, ') : (FOOD_LOW[f.order] || 'it')) + ' and felt ' + FEEL_SAY[f.feel] + '.') : ('Your ' + f.meal.toLowerCase() + ' is still a bud. Tell me how the afternoon went and it will bloom.');
+    return '<div class="walkcard pop"><div class="row" style="align-items:center;flex-wrap:nowrap;gap:12px">' + flowerSVG(f.kinds, 56, { lite: true, seed: 4, center: f.feel || 'none', centerScale: 1.4 }) + '<div class="grow"><p class="eyebrow" style="margin:0">' + esc(f.day) + (f.today ? ' · today' : ' · week ' + f.w) + '</p><b style="font-size:17px">' + esc(f.meal) + '</b></div></div><p class="small" style="margin:8px 0 10px">' + esc(line) + (f.ctx.length ? ' <span class="muted">You noted ' + esc(f.ctx.join(', ').toLowerCase()) + '.</span>' : '') + '</p>' +
+      '<div class="row" style="gap:8px;flex-wrap:nowrap">' + btn('Open memory', 'openMem', wi.idx, 'tonal sm') + '<button class="tl" data-act="walkOn">Keep walking</button></div></div>';
+  }
+  const D = patternData(list);
+  let say2;
+  if (!s.later) say2 = 'Only a few lunches so far. Keep planting, and patterns will start to show along this path.';
+  else if (wi.k === 'a') { const b = D.beds[0]; say2 = 'Leafy-first lunches often grew sunny centers: ' + b.e + ' of ' + b.g.length + '. A pattern in your notes, not proof.'; }
+  else { const b = D.beds[2], sl = b.g.filter((l) => l.feel === 'sleepy').length; say2 = 'Rice-first lunches leaned a little moonlit: ' + sl + ' of ' + b.g.length + ' felt sleepy. Short-sleep days are set aside.'; }
+  return '<div class="walkcard pop"><div class="row" style="align-items:center;flex-wrap:nowrap;gap:10px"><img src="sprout.png" alt="" width="44" height="46"><p class="small" style="margin:0">' + say2 + '</p></div><div class="row" style="gap:8px;margin-top:10px">' + (s.later ? btn('See insights', 'openInsights', undefined, 'tonal sm') : '') + '<button class="tl" data-act="walkOn">Keep walking</button></div></div>';
+}
+function refreshWalkUI() {
+  const el = document.getElementById('walkInfo'); if (el) el.innerHTML = walkInfoHTML();
+  const c = document.getElementById('walkCount'); if (c) c.textContent = s.visited.length + ' of ' + gardenSpots(gardenList()).length + ' visited';
+  document.querySelectorAll('.plant').forEach((b) => { const i = +b.dataset.arg; b.classList.toggle('on', !!(s.walkInfo && s.walkInfo.type === 'flower' && s.walkInfo.idx === i)); b.classList.toggle('seen', s.visited.includes(i)); });
+}
 
 /* ---------- small building blocks ---------- */
 const ICON = {
@@ -568,46 +723,76 @@ V.goals = () => '<div class="page"><div class="topbar"><button class="iconbtn" d
 
 /* ---------- Today ---------- */
 V.today = () => {
-  const y = s.yday, yak = y ? akOf(y) : null, yate = yak ? ORDER_TXT[yak] : null, yfelt = y && y.feel ? FEEL_SAY[y.feel] : null;
-  const ak = actualKey(), ate = ak ? ORDER_TXT[ak] : null, felt = s.feel ? FEEL_SAY[s.feel] : null;
+  const y = s.yday, yak = y ? akOf(y) : null;
+  const ak = actualKey(), felt = s.feel ? FEEL_SAY[s.feel] : null;
   let title = 'Good afternoon.', sub = 'Lunch soon? Let\'s try one small experiment.';
-  if (s.day === 2) { title = 'Hey, it\'s you again.'; sub = yate && yfelt ? 'Yesterday you ate your bowl ' + (['mixed', 'other', 'myway'].includes(yak) ? yate : 'with ' + yate) + ' and felt ' + yfelt + '.' : 'Here\'s yesterday\'s flower.'; }
-  if (s.day === 2 && s.ypick === 'petals') { title = 'These petals are your plate.'; sub = 'Each colour is one friend from yesterday\'s bowl. A bigger slice means more of that food.'; }
-  if (s.day === 2 && s.ypick === 'felt') { title = 'This center is your afternoon.'; sub = yfelt ? 'It grew from how you felt at 3 pm: ' + yfelt + '.' : 'No check-in yesterday, so it\'s still a seed.'; }
-  if (s.day === 3) { title = 'Three weeks of lunches.'; sub = 'Your garden has been growing. Something is starting to show.'; }
-  if (s.planned && !s.feel && !s.ypick) { title = 'Enjoy your lunch.'; sub = s.checkin ? 'I\'ll check in around 3 pm. No need to open the app before then.' : 'No check-in today. Add how you felt any time.'; }
-  if (s.planned && s.feel && !s.ypick) { title = 'Your flower is complete.'; sub = 'Petals from your plate, a center from your afternoon.'; }
-  const head = hero('<div class="topbar"><p class="eyebrow" style="margin:0">' + DAYNAME() + '</p>' + meBtn() + '</div>' +
-    '<div class="row" style="align-items:flex-end;flex-wrap:nowrap;gap:10px"><div class="grow"><h1 class="display sm">' + title + '</h1><p class="lead" style="margin:6px 0 0">' + sub + '</p></div>' + friend('sprout', 76, { anim: true, mood: s.ypick ? 'excited' : 'happy' }) + '</div>');
+  if (s.day === 2) { title = 'Welcome back.'; sub = 'Another burrito bowl?'; }
+  if (s.day === 3) { title = 'Three weeks of lunches.'; sub = 'Your garden has been growing.'; }
+  if (s.planned && !s.feel) { title = 'Enjoy your lunch.'; sub = s.checkin ? 'I\'ll check in around 3 pm.' : 'Add how you felt any time.'; }
+  if (s.planned && s.feel) { title = 'Your flower is complete.'; sub = 'Petals from your plate, a center from your afternoon.'; }
+  const head = '<header class="phero"><div class="topbar"><p class="eyebrow light" style="margin:0">' + DAYNAME() + '</p>' + meBtn() + '</div><h1 class="display">' + title + '</h1><p class="lead" style="margin:4px 0 0">' + sub + '</p>' +
+    '<img class="hsprite" src="sprout.png" alt="Sprout"></header>';
   let cards = '';
-  let yCard = '';
-  // today's meal: start it, or show its flower
-  if (!s.planned) {
-    const t2 = s.day === 2 ? ['Same lunch again?', 'Try it again, or try something new.'] : (s.day === 3 ? ['Snap your plate', 'Keep the experiment going.'] : ['Snap your plate', 'I\'ll find one small thing to try.']);
-    cards += '<div class="tcard tonal"><div class="grow"><p class="eyebrow">Today\'s lunch</p><h2>' + t2[0] + '</h2><p class="muted small">' + t2[1] + '</p><div style="margin-top:12px">' + btn(ICON.cam + ' Start', 'startSheet', undefined, 'primary sm') + '</div></div><div class="minplate">' + photoHTML() + '</div></div>';
+  if (s.day === 2 && y && !s.planned) {
+    cards += '<div class="tcard col lift"><div class="row" style="align-items:center;gap:12px;flex-wrap:nowrap"><button class="flbtn" data-act="openMem" data-arg="' + gardenList().findIndex((f) => f.day === 'Tue') + '" aria-label="Open yesterday\'s memory">' + flowerSVG(TODAY.kinds, 58, { seed: 9, spread: 300, cy: 100, center: y.feel || 'none', centerScale: 1.4 }) + '</button><div class="grow"><p class="fine" style="margin:0">Last time · Burrito bowl</p><h2 style="margin:0">' + (y.feel ? 'You felt ' + FEEL_SAY[y.feel] + '.' : 'No check-in last time.') + '</h2></div></div>' +
+      '<p class="small" style="margin:8px 0 12px">' + (yak ? 'You tried ' + FOOD_LOW[yak] + '. ' : '') + (y.ctx.includes('Short on sleep') ? 'You were short on sleep too, so I\'m curious how today feels.' : 'Want to try the same bowl today?') + '</p>' +
+      btn('Try the same bowl', 'sameBowl') + '<button class="tl" style="align-self:center" data-act="newApproach">Choose a new approach</button></div>';
+  } else if (!s.planned) {
+    const t2 = s.day === 3 ? ['Snap your plate', 'Keep the experiment going.'] : ['Snap your plate', 'I\'ll find one small thing to try.'];
+    cards += '<div class="tcard tonal lift"><div class="grow"><p class="eyebrow">Today\'s lunch</p><h2>' + t2[0] + '</h2><p class="muted small">' + t2[1] + '</p><div style="margin-top:12px">' + btn(ICON.cam + ' Start a meal', 'startSheet', undefined, 'primary sm') + '</div></div><div class="minplate">' + photoHTML() + '</div></div>';
   } else {
-    const action = s.feel ? (s.day === 1 ? textLink('Next day (demo)', 'nextDay') : textLink('See it in your garden', 'go', 'garden'))
+    const action = s.feel ? (s.day === 1 ? textLink('Next lunch · demo', 'nextDay') : textLink('Find it in my garden', 'findToday'))
       : btn(s.checkin ? 'It\'s 3 pm · check in' : 'Add how you felt', 'openCheckin', undefined, 'tonal sm');
-    cards += '<div class="tcard"><div class="fl">' + flowerSVG(TODAY.kinds, 112, { seed: 9, spread: 300, cy: 100, center: s.feel || 'none', centerScale: s.feel ? 1.3 : 1, centerCls: s.bloom ? 'bloom' : '' }) + '</div><div class="grow"><p class="eyebrow">Today\'s flower</p><h2>' + (s.feel ? 'Planted' : 'Waiting for your afternoon') + '</h2><p class="muted small">' +
-      (s.feel ? 'Felt ' + felt + ' · ate it ' + (ate || ORDER_TXT[plannedKey()]) : 'Plan: ' + (s.planned === 'myway' ? 'your way' : ORDER_TXT[plannedKey()])) + '</p><div style="margin-top:12px">' + action + '</div></div></div>';
+    cards += '<div class="tcard lift"><div class="fl">' + flowerSVG(TODAY.kinds, 112, { seed: 9, spread: 300, cy: 100, center: s.feel || 'none', centerScale: s.feel ? 1.3 : 1 }) + '</div><div class="grow"><p class="eyebrow">Today\'s flower</p><h2>' + (s.feel ? 'Planted' : 'Waiting for your afternoon') + '</h2><p class="muted small">' +
+      (s.feel ? 'Felt ' + felt + (ak ? ' · ' + FOOD_LOW[ak] : '') : 'Plan: ' + (s.planned === 'myway' ? 'your way' : FOOD_LOW[plannedKey()])) + '</p><div style="margin-top:12px">' + action + '</div></div></div>';
   }
-  if (s.day === 2 && y) {
-    let panel = '<p class="fine" style="text-align:center;margin:6px 0 0">Tap the petals or the center</p>';
-    if (s.ypick === 'petals') panel = '<div class="inset pop">' + mixBar(false) + '<p class="fine" style="margin-top:8px">Ate it ' + (yate || ORDER_TXT[y.planned] + ' (planned)') + '</p></div>';
-    if (s.ypick === 'felt') panel = '<div class="inset pop row" style="align-items:center;flex-wrap:nowrap">' + (y.feel ? feelIcon(y.feel, 40) + '<span class="small"><b>Felt ' + yfelt + '</b> · 3:05 pm' + (y.fullness ? ' · ' + esc(y.fullness.toLowerCase()) : '') + (y.ctx.length ? '<br><span class="muted">' + esc(y.ctx.join(' · ')) + '</span>' : '') + '</span>' : '<span class="small">No check-in yesterday.</span>') + '</div>';
-    yCard = '<div class="tcard col"><p class="eyebrow">Yesterday · burrito bowl</p><div style="position:relative;width:146px;margin:-4px auto -6px">' +
-      '<button data-act="ypick" data-arg="petals" aria-label="See what was on the plate" class="' + (s.ypick ? '' : 'nudge') + '" style="border:0;background:none;padding:0;display:block;border-radius:50%">' + flowerSVG(TODAY.kinds, 146, { seed: 9, spread: 300, cy: 100, center: y.feel || 'none', centerScale: 1.3 }) + '</button>' +
-      '<button data-act="ypick" data-arg="felt" aria-label="See how you felt" style="position:absolute;left:50%;top:50%;width:50px;height:50px;margin:-25px 0 0 -25px;border-radius:50%;border:' + (s.ypick === 'felt' ? '2px dashed var(--green)' : '0') + ';background:transparent">' + (s.ypick ? '' : '<span class="ping"></span>') + '</button></div>' + panel + '</div>';
-    cards = yCard + cards;
-    cards += '<button class="row-card" data-act="jumpLater"><span class="grow"><b>How it\'s going</b><small>See your patterns · demo jumps three weeks ahead</small></span>' + ICON.chev + '</button>';
-  }
+  if (s.day === 2) cards += '<button class="row-card" data-act="jumpLater"><span class="grow"><b>How it\'s going</b><small>See your patterns · demo jumps three weeks ahead</small></span>' + ICON.chev + '</button>';
   if (s.day === 3) {
     const D = patternData(gardenList()), top = D.beds[0];
-    cards += '<div class="tcard col insight"><p class="eyebrow">Insight</p><h2>On ' + top.e + ' of ' + top.g.length + ' Leafy-first days, you felt energized afterwards.</h2><p class="muted small">A pattern in your notes, not proof.</p><div style="margin-top:6px">' + textLink('Open insights', 'openInsights') + '</div></div>';
+    cards += '<div class="tcard col insight"><p class="eyebrow">Insight</p><h2>On ' + top.e + ' of ' + top.g.length + ' greens-first days, you felt energized afterwards.</h2><p class="muted small">A pattern in your notes, not proof.</p><div style="margin-top:6px">' + textLink('Open insights', 'openInsights') + '</div></div>';
   }
   const g = GOALS.find((x) => x[0] === (s.goals[0] || 'curious'));
   cards += '<button class="row-card" data-act="go" data-arg="me">' + feelIcon(g[3], 30) + '<span class="grow"><b>' + g[1] + '</b><small>Your focus · change in Me</small></span>' + ICON.chev + '</button>';
   return head + '<div class="page tabbed">' + cards + '</div>';
+};
+
+/* ---------- check-in (full page), bloom, memory ---------- */
+V.checkin = () => {
+  const A = [['leafy', 'Greens first'], ['mixed', 'All mixed'], ['beanie', 'Chicken first'], ['bounce', 'Rice first']];
+  const CTX = ['Short on sleep', 'Had coffee', 'Worked out', 'Busy morning'];
+  return '<div class="page flow warm"><div class="flowbar"><button class="iconbtn" data-act="go" data-arg="today" aria-label="Back">' + ICON.back + '</button><span class="fine" style="font-weight:800">3:05 pm</span><button class="iconbtn" data-act="go" data-arg="today" aria-label="Close">' + ICON.close + '</button></div>' +
+    '<h1 class="display">How\'s your afternoon?</h1>' +
+    '<div class="feel4">' + Object.keys(FEEL).map((f) => '<button class="' + (s.feel === f ? 'on' : '') + '" data-act="feel" data-arg="' + f + '" aria-pressed="' + (s.feel === f) + '">' + feelIcon(f, 38) + FEEL[f] + '</button>').join('') + '</div>' +
+    '<p class="section">How did you eat?</p><div class="chips">' + A.map((a) => '<button class="chip sm' + (s.actual === a[0] ? ' on' : '') + '" data-act="actual" data-arg="' + a[0] + '" aria-pressed="' + (s.actual === a[0]) + '">' + a[1] + '</button>').join('') + '</div><p class="fine">You can tap again to clear this.</p>' +
+    (s.goals.includes('full') ? '<p class="section">How full do you feel?</p><div class="chips">' + ['Still hungry', 'Just right', 'Too full'].map((o) => '<button class="chip sm' + (s.fullness === o ? ' on' : '') + '" data-act="fullness" data-arg="' + o + '">' + o + '</button>').join('') + '</div>' : '') +
+    '<p class="section">Anything else?</p><div class="chips">' + CTX.map((c) => '<button class="chip sm' + (s.ctx.includes(c) ? ' on' : '') + '" data-act="ctx" data-arg="' + c + '" aria-pressed="' + s.ctx.includes(c) + '">' + c + '</button>').join('') + '</div>' +
+    '<div class="stack-b">' + (s.feel ? btn('Save my afternoon', 'saveCheckin') : '<button class="b primary" disabled>Pick a feeling to save</button>') + '</div></div>';
+};
+V.bloom = () => '<div class="page flow warm center"><div class="topbar"><p class="eyebrow" style="margin:0">' + (s.day === 2 ? 'Wednesday' : (s.day === 3 ? 'Monday' : 'Tuesday')) + ' · 3:05 pm</p>' + meBtn() + '</div>' +
+  '<h1 class="display" style="text-align:center">A little memory blooms.</h1>' +
+  '<div style="width:230px;margin:0 auto">' + flowerSVG(TODAY.kinds, 230, { seed: 9, spread: 300, cy: 92, stem: true, center: s.feel || 'none', centerScale: 1.45, centerCls: 'bloom' }) + '</div>' +
+  '<h2 style="text-align:center;font-family:Nunito,system-ui,sans-serif;font-weight:800;margin:0">Burrito bowl</h2><p class="lead" style="text-align:center;margin:0">You felt ' + FEEL_SAY[s.feel || 'okay'] + '.</p>' +
+  (s.ctx.includes('Short on sleep') ? '<p class="fine" style="text-align:center">Short on sleep, so this one won\'t count toward a pattern.</p>' : '') +
+  '<div class="note">' + '<img src="sprout.png" alt="" width="40" height="42">' + '<span class="bubble" style="flex:1">The petals remember your lunch. The center remembers your afternoon.</span></div>' +
+  '<div class="stack-b">' + btn('Find it in my garden', 'findToday') + (s.day === 1 ? '<button class="tl" style="align-self:center" data-act="nextDay">Next lunch · demo</button>' : '') + '</div></div>';
+
+V.mem = () => {
+  const list = gardenList(), i = Math.max(0, Math.min(list.length - 1, s.memIdx || 0)), f = list[i];
+  const when = f.today ? f.day + ' · today' : f.day + ' · week ' + f.w;
+  const rows = [['On the plate', f.foods], ['How you ate', f.orderText || FOOD_TXT[f.order] || '—'], ['Feeling', f.feel ? FEEL[f.feel] : 'No check-in yet'], ['Notes', f.ctx.length ? f.ctx.join(', ') : '—']];
+  return '<div class="page flow warm"><div class="flowbar"><button class="iconbtn" data-act="memBack" aria-label="Back">' + ICON.back + '</button><span class="fine" style="font-weight:800">Meal memory</span><button class="iconbtn" data-act="memBack" aria-label="Close">' + ICON.close + '</button></div>' +
+    '<div style="width:150px;margin:0 auto">' + flowerSVG(f.kinds, 150, { seed: i * 3 + 2, spread: 320, cy: 100, center: f.feel || 'none', centerScale: 1.4 }) + '</div>' +
+    '<p class="fine" style="text-align:center;margin:0">' + esc(when) + '</p><h1 class="display" style="text-align:center;margin:0">' + esc(f.meal) + '</h1>' +
+    '<div class="group">' + rows.map((r) => '<div class="gi kv"><span class="k">' + r[0] + '</span><span class="v">' + esc(r[1]) + '</span></div>').join('') + '</div>' +
+    '<div class="stack-b"><div class="grid2">' + (i > 0 ? btn('Older', 'memStep', -1, 'tonal') : '<button class="b tonal" disabled>Older</button>') + (i < list.length - 1 ? btn('Newer', 'memStep', 1, 'tonal') : '<button class="b tonal" disabled>Newer</button>') + '</div><button class="tl" style="align-self:center" data-act="memBack">Back to ' + (s.memFrom === 'stroll' ? 'the walk' : (s.memFrom === 'today' ? 'today' : 'garden')) + '</button></div></div>';
+};
+
+/* ---------- stroll: walk through your garden ---------- */
+V.stroll = () => {
+  const list = gardenList();
+  return '<div class="stroll">' + sceneHTML('walk', list) +
+    '<div class="strollbar"><button class="iconbtn" data-act="exitWalk" aria-label="Leave the walk">' + ICON.close + '</button><span class="pillc" id="walkCount">' + s.visited.length + ' of ' + gardenSpots(list).length + ' visited</span><span style="width:40px"></span></div>' +
+    '<div class="walkinfo" id="walkInfo">' + walkInfoHTML() + '</div></div>';
 };
 
 /* ---------- Garden (flowers + insights) ---------- */
@@ -617,11 +802,12 @@ V.garden = () => {
   let body;
   if (s.gTab === 'flowers') {
     body = (s.later ? '<div class="seg time">' + ['Week 1', 'Week 2', 'Week 3', 'Now'].map((t, i) => '<button class="' + (s.week === i + 1 ? 'on' : '') + '" data-act="week" data-arg="' + (i + 1) + '">' + t + '</button>').join('') + '</div>' : '') +
-      '<div class="scene-wrap">' + gardenScene(list) + (s.sel !== null && all[s.sel] ? '<div class="scene-pop">' + memoryCard(all[s.sel]) + '<button class="iconbtn popx" data-act="sel" data-arg="' + s.sel + '" aria-label="Close">' + ICON.close + '</button></div>' : '') + '</div>' +
-      (s.sel === null ? '<p class="fine" style="text-align:center">Tap a flower to look back at that lunch.</p>' : '') +
-      '<div class="legend centered">' + Object.keys(FEEL).map((f) => '<span>' + feelIcon(f, 18) + FEEL[f] + '</span>').join('') + '</div>';
+      (function () { const cur = s.sel !== null && all[s.sel] ? s.sel : all.length - 1, f = all[cur]; return '<div class="gwrap">' + sceneHTML('view', list) +
+        '<button class="walkbtn" data-act="startWalk">' + ICON.garden.replace('width="24" height="24"', 'width="18" height="18"') + ' Take a walk</button>' +
+        '<button class="gcard" data-act="openMem" data-arg="' + cur + '">' + flowerSVG(f.kinds, 52, { lite: true, seed: 4, center: f.feel || 'none', centerScale: 1.4 }) + '<span class="grow"><small>' + esc(f.day) + (f.today ? ' · today' : ' · week ' + f.w) + '</small><b>' + esc(f.meal) + '</b><small>' + (f.feel ? feelIcon(f.feel, 16) + ' Felt ' + FEEL_SAY[f.feel] : 'Still a bud') + '</small></span>' + ICON.chev + '</button></div>'; })() +
+      '<p class="fine" style="text-align:center">Tap a flower to see that lunch.</p>';
   } else body = patterns(all);
-  return '<div class="page tabbed"><div class="topbar"><p class="eyebrow" style="margin:0">' + all.length + ' flowers</p>' + meBtn() + '</div><h1>Garden</h1>' +
+  return '<div class="page tabbed"><div class="topbar" style="min-height:52px"><h1 class="display sm" style="margin:0">Garden <span class="count">' + all.length + ' flowers</span></h1>' + meBtn() + '</div>' +
     '<div class="seg">' + [['flowers', 'Flowers'], ['insights', 'Insights']].map((t) => '<button class="' + (s.gTab === t[0] ? 'on' : '') + '" data-act="gTab" data-arg="' + t[0] + '">' + t[1] + '</button>').join('') + '</div>' + body + '</div>';
 };
 
@@ -750,7 +936,25 @@ const ACT = {
   go: (a) => go(a),
   goal: (a) => { const on = s.goals.includes(a); s.goals = on ? s.goals.filter((x) => x !== a) : [...s.goals, a]; render(); },
   startSheet: () => { s.sheet = 'start'; renderChrome(); },
-  openCheckin: () => { s.sheet = 'checkin'; renderChrome(); },
+  openCheckin: () => go('checkin'),
+  spot: (a) => {
+    const i = +a;
+    if (s.screen !== 'stroll') { s.sel = i; render(); return; }
+    const sp = gardenSpots(gardenList()).find((x) => x.idx === i); if (!sp) return;
+    s.walkInfo = null; refreshWalkUI();
+    walkTo(nearestT(sp.x, sp.y), () => { s.walkInfo = { type: 'flower', idx: i }; if (!s.visited.includes(i)) s.visited.push(i); refreshWalkUI(); });
+  },
+  stone: (a) => { const st = STONES.find((x) => x.k === a); s.walkInfo = null; refreshWalkUI(); walkTo(nearestT(st.x, st.y), () => { s.walkInfo = { type: 'stone', k: a }; refreshWalkUI(); }); },
+  ground: (a, e) => { const w = document.getElementById('gworld'), r = w.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width * IMG_W, y = (e.clientY - r.top) / r.height * IMG_H; s.walkInfo = null; refreshWalkUI(); walkTo(nearestT(x, y)); },
+  walkOn: () => { s.walkInfo = null; refreshWalkUI(); walkTo(Math.min(PATH.length - 1, Math.floor(walker.t) + 2)); },
+  startWalk: () => { s.walkInfo = null; walker.t = HOME_T; go('stroll'); },
+  exitWalk: () => { cancelAnimationFrame(walker.raf); s.gTab = 'flowers'; go('garden'); },
+  openMem: (a) => { s.memFrom = s.screen === 'stroll' ? 'stroll' : (s.screen === 'today' ? 'today' : 'garden'); s.memIdx = +a; go('mem'); },
+  memStep: (a) => { s.memIdx += +a; render(); },
+  memBack: () => go(s.memFrom === 'stroll' ? 'stroll' : (s.memFrom === 'today' ? 'today' : 'garden')),
+  findToday: () => { const all = gardenList(); s.sel = all.findIndex((f) => f.today); if (s.sel < 0) s.sel = null; s.gTab = 'flowers'; go('garden'); },
+  sameBowl: () => { s.sameBowl = true; s.newApproach = false; s.mode = 'curious'; startFlow(); },
+  newApproach: () => { s.newApproach = true; s.sameBowl = false; s.mode = 'curious'; startFlow(); },
   closeSheet: () => { s.sheet = null; renderChrome(); },
   mode: (a) => { s.mode = a; renderChrome(); },
   sample: () => { if (photo) URL.revokeObjectURL(photo); photo = null; startFlow(); },
@@ -767,19 +971,19 @@ const ACT = {
   amt: (a) => { const [i, d] = a.split(':').map(Number); const f = s.foods[i]; f.amt += d; if (f.amt < 1) s.foods.splice(i, 1); if (f.amt > 3) f.amt = 3; render(); },
   addFood: (a) => { const f = ADDABLE.find((x) => x[0] === a); if (f) s.foods.push({ name: f[0], kind: f[1], amt: 1 }); render(); },
   otherOrder: (a) => { s.otherOrder = s.otherOrder === a ? null : a; renderChrome(); },
-  fullness: (a) => { s.fullness = s.fullness === a ? null : a; renderChrome(); },
+  fullness: (a) => { s.fullness = s.fullness === a ? null : a; render(); },
   lunch: (a) => { s.lunchIdx = +a; s.sheet = 'lunch'; renderChrome(); },
-  afterPlate: () => { s.fixOpen = false; if (s.mode === 'hurry') return go('quick'); go(familiar() ? 'familiar' : 'order'); },
+  afterPlate: () => { s.fixOpen = false; if (s.mode === 'hurry') return go('quick'); if (s.sameBowl && s.yday) { s.sameBowl = false; return ACT.keepSame(); } if (s.newApproach && s.yday) { s.newApproach = false; return ACT.tryDiff(); } go(familiar() ? 'familiar' : 'order'); },
   fixOpen: () => { s.fixOpen = !s.fixOpen; render(); const ed = document.querySelector('.editor'); if (ed) ed.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' }); },
   tipOpen: () => { s.tipOpen = true; render(); },
   eat: (a) => { s.planned = a === 'myway' ? 'myway' : (a === 'explore' ? s.order[0] : 'leafy'); s.actual = null; s.feel = null; s.ctx = []; s.otherOrder = null; s.otherNote = ''; s.fullness = null; s.bloom = false; go('flower'); },
   checkinToggle: () => { s.checkin = !s.checkin; render(); },
   finishFlow: () => { go('today'); toast(s.checkin ? 'Planted. I\'ll check in around 3 pm.' : 'Planted in your garden.'); },
   closeFlow: () => go('today'),
-  actual: (a) => { s.actual = a; renderChrome(); },
-  feel: (a) => { s.feel = a; renderChrome(); },
-  ctx: (a) => { s.ctx = s.ctx.includes(a) ? s.ctx.filter((x) => x !== a) : [...s.ctx, a]; renderChrome(); },
-  saveCheckin: () => { s.sheet = null; s.bloom = true; render(); toast(s.ctx.includes('Short on sleep') ? 'Noted. Short sleep won\'t count toward a pattern.' : 'Now this little flower tells your story.'); },
+  actual: (a) => { s.actual = s.actual === a ? null : a; render(); },
+  feel: (a) => { s.feel = a; render(); },
+  ctx: (a) => { s.ctx = s.ctx.includes(a) ? s.ctx.filter((x) => x !== a) : [...s.ctx, a]; render(); },
+  saveCheckin: () => { s.sheet = null; go('bloom'); return; toast(s.ctx.includes('Short on sleep') ? 'Noted. Short sleep won\'t count toward a pattern.' : 'Now this little flower tells your story.'); },
   nextDay: () => { snapshotYesterday(); s.day = 2; s.ypick = null; s.later = false; go('today'); },
   jumpLater: () => { if (!s.yday || s.planned) snapshotYesterday(); s.later = true; s.day = 3; s.week = 4; s.ypick = null; go('today'); },
   openInsights: () => { s.gTab = 'insights'; go('garden'); },
@@ -797,7 +1001,7 @@ function familiar() {
   const y = s.yday;
   if (!y || s.day !== 2) return null;
   const sleep = y.ctx.includes('Short on sleep'), k = akOf(y) || y.planned;
-  const how = ['mixed', 'other', 'myway'].includes(k) ? 'your way' : ORDER_TXT[k];
+  const how = FOOD_LOW[k] || 'your way';
   if (y.feel === 'sleepy' && sleep) return ['Oh, we know this bowl!', 'You felt sleepy yesterday, but you were short on sleep too. I\'m curious how today will feel.'];
   if (y.feel === 'sleepy') return ['Our burrito bowl is back.', 'You felt a bit sleepy after it yesterday (' + how + '). Keep it the same, or try a different order and compare?'];
   if (y.feel === 'energized') return ['Our burrito bowl is back!', 'You felt pretty energized last time, eating it ' + how + '. Want to try it the same way today?'];
@@ -810,7 +1014,7 @@ function orderLine(o) {
   if (b === 2) return l < be ? 'Leafy, then Beanie, then Bounce: fibre and protein go first, so the rise is likely the gentlest of these.' : 'Beanie, then Leafy, then Bounce: protein and fibre go first, so the rise is likely gentle too.';
   return NAMES[o[0]] + ' first softens the start a little. ' + NAMES[o[2]] + ' still comes after Bounce, so moving it ahead could soften the rise more.';
 }
-function startFlow() { s.order = ['bounce', 'beanie', 'leafy']; s.prev = ['leafy', 'beanie', 'bounce']; s.prevLabel = null; s.swapped = false; s.tipOpen = false; s.fixOpen = false; s.foods = defaultFoods(); go('scan'); }
+function startFlow() { s.visited = s.visited || []; s.order = ['bounce', 'beanie', 'leafy']; s.prev = ['leafy', 'beanie', 'bounce']; s.prevLabel = null; s.swapped = false; s.tipOpen = false; s.fixOpen = false; s.foods = defaultFoods(); go('scan'); }
 
 function getParts() {
   const kinds = ['bounce', 'beanie', 'leafy', 'butter'];
@@ -1017,7 +1221,7 @@ function renderChrome() {
   chrome.innerHTML = (tabs ? tabBar() : '') + sh + toastHTML;
   const nw = chrome.querySelector('.sheet'); if (nw && keepScroll) nw.scrollTop = keepScroll;
   shownSheet = s.sheet; shownToast = s.toast;
-  const CLOCK = s.sheet === 'checkin' ? '3:05' : (s.later ? '12:30' : (s.day === 2 ? '12:31' : (s.planned && !s.feel && s.screen === 'today' ? '12:46' : '12:28')));
+  const CLOCK = (s.sheet === 'checkin' || s.screen === 'checkin' || s.screen === 'bloom') ? '3:05' : (s.later ? '12:30' : (s.day === 2 ? '12:31' : (s.planned && !s.feel && s.screen === 'today' ? '12:46' : '12:28')));
   document.getElementById('clock').textContent = CLOCK;
 }
 screenEl.addEventListener('click', (e) => {
@@ -1032,11 +1236,13 @@ screenEl.addEventListener('click', (e) => {
   if (!b || b.tagName === 'INPUT') return;
   if (b.classList.contains('sheet-wrap') && e.target.closest('.sheet')) return;
   const f = ACT[b.dataset.act];
-  if (f) f(b.dataset.arg);
+  if (f) f(b.dataset.arg, e);
 });
 screenEl.addEventListener('keydown', (e) => {
   if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('g[data-act]')) { e.preventDefault(); ACT[e.target.dataset.act](e.target.dataset.arg); }
   if (e.key === 'Escape' && s.sheet) ACT.closeSheet();
+  if (s.screen === 'stroll' && (e.key === 'ArrowUp' || e.key === 'ArrowRight')) walkTo(Math.min(PATH.length - 1, walker.t + 1));
+  if (s.screen === 'stroll' && (e.key === 'ArrowDown' || e.key === 'ArrowLeft')) walkTo(Math.max(0, walker.t - 1));
 });
 screenEl.addEventListener('input', (e) => { if (e.target.id === 'otherNote') s.otherNote = e.target.value; });
 screenEl.addEventListener('change', (e) => {
@@ -1056,6 +1262,7 @@ function render() {
   if (s.screen === 'scan') timer = setTimeout(() => { if (s.screen === 'scan') ACT.afterScan(); }, s.mode === 'curious' ? 3300 : 1800);
   if (s.screen === 'order' && anim) { if (!reduce) animateChart(anim.from, s.order); anim = null; }
   if (s.bloom && s.screen === 'today') s.bloom = false;
+  if (s.screen === 'stroll') requestAnimationFrame(() => placeSprite(0));
   window.claude?.hot?.snapshot?.(() => Object.assign({}, s, { toast: null, sheet: null }));
 }
 const device = document.getElementById('device');
@@ -1064,7 +1271,7 @@ function fit() {
   if (innerWidth > 500) { SCALE = Math.min(1, (innerHeight - 40) / 876); device.style.transform = SCALE < 1 ? 'scale(' + SCALE + ')' : ''; device.style.marginBottom = (876 * (SCALE - 1)) + 'px'; }
   else { SCALE = 1; device.style.transform = ''; device.style.marginBottom = ''; }
 }
-addEventListener('resize', fit); fit();
+addEventListener('resize', () => { fit(); if (s.screen === 'stroll') placeSprite(0); }); fit();
 const start = (data) => { if (data && data.screen && V[data.screen]) s = Object.assign(fresh(), data); render(); };
 if (window.claude?.hot?.ready) window.claude.hot.ready(start); else start(window.claude?.hot?.data ?? {});
 }
