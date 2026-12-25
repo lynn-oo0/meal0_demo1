@@ -396,6 +396,11 @@ h1{font-size:30px}h2{font-size:21px}
 .plant.seen svg{filter:drop-shadow(0 0 6px rgba(248,219,139,.9))}
 @keyframes sway2{from{transform:translate(-50%,-96%) rotate(-1.5deg)}to{transform:translate(-50%,-96%) rotate(1.5deg)}}
 @media(prefers-reduced-motion:reduce){.plant{animation:none}}
+
+.world{position:relative;height:100%;min-height:100%;overflow:hidden;background:linear-gradient(180deg,#EBD6E8 0%,#F5DFDA 30%,#F4E6D8 48%,#F4EADB 60%,#F4EADB 100%)}
+.wcanvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.paperfx{position:absolute;inset:0;pointer-events:none;z-index:2;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35  0 0 0 0 .3  0 0 0 0 .25  1 0 0 0 -.5'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:200px 200px;mix-blend-mode:multiply;opacity:.55}
+.wload{position:absolute;inset:0;display:grid;place-items:center;font-weight:800;color:var(--ink);z-index:3}
 </style>
 </head>
 <body>
@@ -661,7 +666,7 @@ function walkTo(tt, then) {
 }
 function walkInfoHTML() {
   const wi = s.walkInfo;
-  if (!wi) return '<p class="walkhint">Tap a flower and Sprout will walk you there.</p>';
+  if (!wi) return '<p class="walkhint">Drag to walk · tap a flower to remember it</p>';
   const list = gardenList();
   if (wi.type === 'flower') {
     const f = list[wi.idx];
@@ -680,6 +685,182 @@ function refreshWalkUI() {
   const el = document.getElementById('walkInfo'); if (el) el.innerHTML = walkInfoHTML();
   const c = document.getElementById('walkCount'); if (c) c.textContent = s.visited.length + ' of ' + gardenSpots(gardenList()).length + ' visited';
   document.querySelectorAll('.plant').forEach((b) => { const i = +b.dataset.arg; b.classList.toggle('on', !!(s.walkInfo && s.walkInfo.type === 'flower' && s.walkInfo.idx === i)); b.classList.toggle('seen', s.visited.includes(i)); });
+}
+
+/* ---------- 3D garden walk (Three.js, loaded on demand) ---------- */
+const W3 = { ctx: null, pos: null, cbs: [], loading: false };
+window.__mbWorld = W3;
+function loadThree(cb) {
+  if (window.THREE) return cb();
+  W3.cbs.push(cb);
+  if (W3.loading) return;
+  W3.loading = true;
+  const sc = document.createElement('script'); sc.src = 'three.min.js';
+  sc.onload = () => { const l = W3.cbs.slice(); W3.cbs = []; l.forEach((f) => f()); };
+  sc.onerror = () => { const el = document.getElementById('wload'); if (el) el.textContent = 'Could not load the 3D garden.'; };
+  document.head.appendChild(sc);
+}
+function ctex(w, h, draw) { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; }
+function iconTex(feel) {
+  return ctex(128, 128, (g) => {
+    g.translate(64, 64);
+    if (feel === 'energized') { g.fillStyle = '#F4B740'; for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4; g.beginPath(); g.arc(Math.cos(a) * 44, Math.sin(a) * 44, 6, 0, 7); g.fill(); } g.fillStyle = '#F7C548'; g.beginPath(); g.arc(0, 0, 30, 0, 7); g.fill(); g.fillStyle = '#FFE7A6'; g.beginPath(); g.arc(-8, -8, 12, 0, 7); g.fill(); }
+    else if (feel === 'calm') { g.fillStyle = '#8FC6E6'; g.beginPath(); g.moveTo(0, -42); g.bezierCurveTo(22, -14, 32, 4, 32, 16); g.bezierCurveTo(32, 36, 16, 46, 0, 46); g.bezierCurveTo(-16, 46, -32, 36, -32, 16); g.bezierCurveTo(-32, 4, -22, -14, 0, -42); g.fill(); g.fillStyle = 'rgba(255,255,255,.85)'; g.beginPath(); g.ellipse(-11, 14, 7, 12, 0, 0, 7); g.fill(); }
+    else if (feel === 'okay') { g.fillStyle = '#E6E1F2'; [[-18, 8, 20], [8, -6, 26], [26, 10, 18]].forEach((c) => { g.beginPath(); g.arc(c[0], c[1], c[2], 0, 7); g.fill(); }); g.fillRect(-34, 8, 66, 22); }
+    else if (feel === 'sleepy') { g.fillStyle = '#C3B3EF'; g.beginPath(); g.arc(0, 0, 38, 0, 7); g.fill(); g.globalCompositeOperation = 'destination-out'; g.beginPath(); g.arc(16, -10, 32, 0, 7); g.fill(); g.globalCompositeOperation = 'source-over'; g.fillStyle = '#F4B740'; g.beginPath(); g.arc(30, -30, 6, 0, 7); g.fill(); }
+    else { g.fillStyle = 'rgba(201,138,59,.6)'; for (let i = 0; i < 9; i++) { const a = i * Math.PI * 2 / 9; g.beginPath(); g.arc(Math.cos(a) * 22, Math.sin(a) * 22, 6, 0, 7); g.fill(); } g.fillStyle = '#EAD9BC'; g.beginPath(); g.arc(0, 0, 10, 0, 7); g.fill(); }
+  });
+}
+function initWorld() {
+  const host = document.getElementById('world'); if (!host) return;
+  const T = THREE, list = gardenList();
+  let gl;
+  try { gl = new T.WebGLRenderer({ antialias: true, alpha: true }); } catch (e) { document.getElementById('wload').textContent = '3D is not available on this device.'; return; }
+  gl.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+  gl.outputColorSpace = T.SRGBColorSpace;
+  host.insertBefore(gl.domElement, host.firstChild);
+  gl.domElement.className = 'wcanvas';
+  const scene = new T.Scene();
+  scene.fog = new T.Fog(0xF4E9DC, 22, 105);
+  const cam = new T.PerspectiveCamera(52, 1, 0.1, 220);
+  const BASIC = (o) => new T.MeshBasicMaterial(o);
+
+  // ground with soft watercolor blotches
+  const gtex = ctex(256, 256, (g, w, h) => { g.fillStyle = '#CFE4C4'; g.fillRect(0, 0, w, h); const R = rng(7); for (let i = 0; i < 90; i++) { g.fillStyle = R() < 0.5 ? 'rgba(255,255,240,.12)' : 'rgba(150,190,150,.07)'; g.beginPath(); g.ellipse(R() * w, R() * h, 10 + R() * 30, 6 + R() * 18, R() * 3, 0, 7); g.fill(); } });
+  gtex.wrapS = gtex.wrapT = T.RepeatWrapping; gtex.repeat.set(26, 26);
+  const ground = new T.Mesh(new T.PlaneGeometry(260, 260), BASIC({ map: gtex }));
+  ground.rotation.x = -Math.PI / 2; ground.position.z = -40; scene.add(ground);
+
+  // the winding path
+  const curve = new T.CatmullRomCurve3([[0, 6], [1.6, -2], [-2.6, -10], [2.8, -18], [-2, -26], [3.4, -34], [0, -42], [-3.4, -50], [1, -58], [0, -66]].map((p) => new T.Vector3(p[0], 0, p[1])));
+  const N = 260, pos = [], uv = [], idx = [];
+  for (let i = 0; i <= N; i++) {
+    const u = i / N, p = curve.getPointAt(u), tg = curve.getTangentAt(u), nx = -tg.z, nz = tg.x, wdt = 1.25 - u * 0.25;
+    pos.push(p.x + nx * wdt, 0.02, p.z + nz * wdt, p.x - nx * wdt, 0.02, p.z - nz * wdt); uv.push(0, u * 30, 1, u * 30);
+    if (i < N) { const a = i * 2; idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); }
+  }
+  const pg = new T.BufferGeometry(); pg.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); pg.setAttribute('uv', new T.Float32BufferAttribute(uv, 2)); pg.setIndex(idx);
+  const ptex = ctex(64, 64, (g, w, h) => { const gr = g.createLinearGradient(0, 0, w, 0); gr.addColorStop(0, 'rgba(246,235,211,0)'); gr.addColorStop(0.22, 'rgba(246,235,211,.95)'); gr.addColorStop(0.78, 'rgba(246,235,211,.95)'); gr.addColorStop(1, 'rgba(246,235,211,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); });
+  ptex.wrapT = T.RepeatWrapping;
+  scene.add(new T.Mesh(pg, BASIC({ map: ptex, transparent: true, depthWrite: false, side: T.DoubleSide })));
+
+  // distant hills and sun
+  const R2 = rng(11);
+  [[-38, -92, 30, 0x8DBBA8], [8, -100, 34, 0x97C3B0], [44, -90, 28, 0xA3CBB6], [-22, -78, 20, 0xAED3B0], [28, -76, 18, 0xB8D8B2], [-6, -84, 16, 0xA6CDB0]].forEach((h) => { const m = new T.Mesh(new T.SphereGeometry(1, 24, 12), BASIC({ color: h[3] })); m.scale.set(h[2], h[2] * 0.42, h[2] * 0.8); m.position.set(h[0], -2, h[1]); scene.add(m); });
+  const sunTex = ctex(128, 128, (g) => { const gr = g.createRadialGradient(64, 64, 10, 64, 64, 64); gr.addColorStop(0, 'rgba(250,226,120,1)'); gr.addColorStop(0.45, 'rgba(250,226,120,.9)'); gr.addColorStop(1, 'rgba(250,226,120,0)'); g.fillStyle = gr; g.fillRect(0, 0, 128, 128); });
+  const sun = new T.Sprite(new T.SpriteMaterial({ map: sunTex, fog: false, transparent: true })); sun.scale.set(16, 16, 1); sun.position.set(22, 22, -110); scene.add(sun);
+
+  // daisies scattered in the grass
+  const dtex = ctex(64, 64, (g) => { g.translate(32, 32); g.fillStyle = '#fff'; for (let i = 0; i < 8; i++) { g.rotate(Math.PI / 4); g.beginPath(); g.ellipse(0, -14, 5, 11, 0, 0, 7); g.fill(); } g.fillStyle = '#F2C84B'; g.beginPath(); g.arc(0, 0, 7, 0, 7); g.fill(); });
+  const dp = []; for (let i = 0; i < 420; i++) { const x = (R2() - 0.5) * 50, z = 8 - R2() * 80; dp.push(x, 0.08, z); }
+  const dg = new T.BufferGeometry(); dg.setAttribute('position', new T.Float32BufferAttribute(dp, 3));
+  scene.add(new T.Points(dg, new T.PointsMaterial({ map: dtex, size: 0.32, transparent: true, depthWrite: false, alphaTest: 0.2 })));
+
+  // one flower per lunch, newest nearest
+  const petalTex = ctex(64, 128, (g, w, h) => { const gr = g.createRadialGradient(32, 64, 4, 32, 64, 62); gr.addColorStop(0, 'rgba(255,255,255,.55)'); gr.addColorStop(0.75, 'rgba(255,255,255,.75)'); gr.addColorStop(0.92, 'rgba(255,255,255,.95)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.beginPath(); g.ellipse(32, 64, 30, 62, 0, 0, 7); g.fill(); });
+  const haloTex = ctex(128, 128, (g) => { const gr = g.createRadialGradient(64, 64, 4, 64, 64, 64); gr.addColorStop(0, 'rgba(255,250,220,.95)'); gr.addColorStop(1, 'rgba(255,250,220,0)'); g.fillStyle = gr; g.fillRect(0, 0, 128, 128); });
+  const icons = {}; ['energized', 'calm', 'okay', 'sleepy', 'none'].forEach((f) => { icons[f] = iconTex(f); });
+  const petalGeo = new T.PlaneGeometry(0.66, 0.9); petalGeo.translate(0, 0.4, 0);
+  const stemMat = BASIC({ color: 0x86B28B }), leafMat = BASIC({ color: 0xA9CC98, side: T.DoubleSide });
+  const flowers = [], picks = [];
+  const n = list.length, R3 = rng(5);
+  for (let k = 0; k < n; k++) {
+    const i = n - 1 - k, f = list[i], u = Math.min(0.92, 0.05 + 0.85 * (k / Math.max(1, n - 1)));
+    const p = curve.getPointAt(u), tg = curve.getTangentAt(u), side = k % 2 ? 1 : -1, off = 2.0 + R3() * 1.1;
+    const g = new T.Group(); g.position.set(p.x - tg.z * off * side, 0, p.z + tg.x * off * side);
+    const h = 1.1 + R3() * 0.6;
+    const stem = new T.Mesh(new T.CylinderGeometry(0.035, 0.05, h, 6), stemMat); stem.position.y = h / 2; g.add(stem);
+    [[-1, 0.35], [1, 0.55]].forEach((L) => { const lf = new T.Mesh(new T.CircleGeometry(0.22, 12), leafMat); lf.scale.set(0.55, 1, 1); lf.position.set(0.12 * L[0], h * L[1], 0); lf.rotation.z = -0.9 * L[0]; g.add(lf); });
+    const head = new T.Group(); head.position.y = h; head.rotation.x = -0.28;
+    const kinds = f.kinds, step = Math.PI * 2 / kinds.length;
+    kinds.forEach((kd, j) => { const m = new T.Mesh(petalGeo, BASIC({ map: petalTex, color: new T.Color(C[kd] || kd), transparent: true, opacity: 0.85, depthWrite: false, side: T.DoubleSide })); m.rotation.z = j * step + R3() * 0.3; m.position.z = j * 0.004; head.add(m); });
+    const halo = new T.Sprite(new T.SpriteMaterial({ map: haloTex, transparent: true, depthWrite: false })); halo.scale.set(2.2, 2.2, 1); halo.position.z = -0.05; halo.visible = s.visited.includes(i) || !!f.today; head.add(halo);
+    const ctr = new T.Sprite(new T.SpriteMaterial({ map: icons[f.feel || 'none'], transparent: true, depthWrite: false })); ctr.scale.set(0.48, 0.48, 1); ctr.position.z = 0.06; head.add(ctr);
+    g.add(head); scene.add(g);
+    g.traverse((o) => { o.userData.idx = i; });
+    flowers.push({ g, head, halo, idx: i, phase: R3() * 6 }); picks.push(g);
+  }
+  // pattern stones
+  const stones = [];
+  [[0.3, 'a'], [0.66, 'b']].forEach((st, j) => {
+    const p = curve.getPointAt(st[0]), tg = curve.getTangentAt(st[0]), sd = j ? 1 : -1;
+    const m = new T.Mesh(new T.IcosahedronGeometry(0.32, 0), BASIC({ color: 0xCFC8E6 })); m.position.set(p.x + tg.z * 1.7 * sd, 0.28, p.z - tg.x * 1.7 * sd); m.scale.y = 0.7;
+    const sp = new T.Sprite(new T.SpriteMaterial({ map: haloTex, transparent: true, depthWrite: false })); sp.scale.set(1.1, 1.1, 1); sp.position.copy(m.position); sp.position.y += 0.5;
+    m.userData.stone = st[1]; sp.userData.stone = st[1]; scene.add(m); scene.add(sp); stones.push({ m, sp, k: st[1] }); picks.push(m);
+  });
+  // Sprout (hand-painted sprite) and a soft shadow
+  const stex = new T.TextureLoader().load('sprout.png'); stex.colorSpace = T.SRGBColorSpace;
+  const sprout = new T.Sprite(new T.SpriteMaterial({ map: stex, transparent: true })); sprout.center.set(0.5, 0.02); sprout.scale.set(1.05, 1.11, 1);
+  const shadow = new T.Mesh(new T.CircleGeometry(0.42, 20), BASIC({ color: 0x5E7A5E, transparent: true, opacity: 0.16, depthWrite: false })); shadow.rotation.x = -Math.PI / 2;
+  const me = W3.pos ? W3.pos.clone() : curve.getPointAt(0.0).clone();
+  scene.add(sprout); scene.add(shadow);
+
+  const ctx = { gl, scene, cam, raf: 0, move: null, target: null, then: null, face: 1, t0: performance.now(), last: performance.now(), near: null };
+  W3.ctx = ctx;
+  const resize = () => { const w = host.clientWidth, h = host.clientHeight; gl.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); };
+  resize(); ctx.resize = resize;
+  cam.position.set(me.x, 2.8, me.z + 5.6);
+
+  // input: drag = joystick, tap = walk to what you tapped
+  const ray = new T.Raycaster(), ndc = new T.Vector2();
+  let down = null;
+  const onDown = (e) => { down = { x: e.clientX, y: e.clientY, drag: false }; gl.domElement.setPointerCapture(e.pointerId); };
+  const onMove = (e) => {
+    if (!down) return;
+    const dx = e.clientX - down.x, dy = e.clientY - down.y, d = Math.hypot(dx, dy);
+    if (d > 10) { down.drag = true; ctx.target = null; ctx.then = null; ctx.move = { x: dx / Math.max(d, 1) * Math.min(1, d / 70), z: dy / Math.max(d, 1) * Math.min(1, d / 70) }; hideCard(); }
+  };
+  const onUp = (e) => {
+    if (!down) return;
+    const wasDrag = down.drag; down = null; ctx.move = null;
+    if (wasDrag) return;
+    const r = gl.domElement.getBoundingClientRect();
+    ndc.set((e.clientX - r.left) / r.width * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+    ray.setFromCamera(ndc, cam);
+    const hit = ray.intersectObjects(picks, true)[0];
+    if (hit && hit.object.userData.idx !== undefined) { const fl = flowers.find((x) => x.idx === hit.object.userData.idx); goNear(fl.g.position, () => { s.walkInfo = { type: 'flower', idx: fl.idx }; if (!s.visited.includes(fl.idx)) s.visited.push(fl.idx); fl.halo.visible = true; refreshWalkUI(); }); return; }
+    if (hit && hit.object.userData.stone) { const st = stones.find((x) => x.k === hit.object.userData.stone); goNear(st.m.position, () => { s.walkInfo = { type: 'stone', k: st.k }; refreshWalkUI(); }); return; }
+    const g2 = ray.intersectObject(ground)[0]; if (g2) { hideCard(); ctx.target = g2.point.clone(); ctx.target.y = 0; ctx.then = null; }
+  };
+  function goNear(p, then) { hideCard(); const v = new T.Vector3(p.x, 0, p.z); const dir = new T.Vector3().subVectors(me, v).setY(0); if (dir.length() < 0.01) dir.set(0, 0, 1); dir.normalize().multiplyScalar(1.1); ctx.target = v.add(dir); ctx.then = then; }
+  function hideCard() { if (s.walkInfo) { s.walkInfo = null; refreshWalkUI(); } }
+  gl.domElement.addEventListener('pointerdown', onDown);
+  gl.domElement.addEventListener('pointermove', onMove);
+  gl.domElement.addEventListener('pointerup', onUp);
+  gl.domElement.addEventListener('pointercancel', () => { down = null; ctx.move = null; });
+
+  const camGoal = new T.Vector3(), look = new T.Vector3();
+  const tick = (now) => {
+    const dt = Math.min(0.05, (now - ctx.last) / 1000); ctx.last = now;
+    let mv = null;
+    if (ctx.move) mv = new T.Vector3(ctx.move.x, 0, ctx.move.z).multiplyScalar(3.4 * dt);
+    else if (ctx.target) { const d = new T.Vector3().subVectors(ctx.target, me).setY(0); const L = d.length(); if (L < 0.05) { ctx.target = null; const f = ctx.then; ctx.then = null; if (f) f(); } else mv = d.multiplyScalar(Math.min(1, (2.8 * dt) / L)); }
+    const moving = !!mv && mv.lengthSq() > 1e-6;
+    if (moving) { me.add(mv); me.x = Math.max(-14, Math.min(14, me.x)); me.z = Math.max(-68, Math.min(9, me.z)); if (Math.abs(mv.x) > 0.002) ctx.face = mv.x < 0 ? -1 : 1; }
+    const bob = moving ? Math.abs(Math.sin(now / 95)) * 0.1 : Math.sin(now / 600) * 0.015;
+    sprout.position.set(me.x, bob, me.z); sprout.scale.x = 1.05 * ctx.face; shadow.position.set(me.x, 0.03, me.z);
+    W3.pos = me.clone();
+    camGoal.set(me.x * 0.85, 2.9, me.z + 5.8); cam.position.lerp(camGoal, reduce ? 1 : 0.07);
+    look.set(me.x, 0.9, me.z - 2.2); cam.lookAt(look);
+    const tt = (now - ctx.t0) / 1000;
+    if (!reduce) flowers.forEach((fl) => { fl.head.rotation.z = Math.sin(tt * 0.9 + fl.phase) * 0.06; fl.g.rotation.z = Math.sin(tt * 0.7 + fl.phase) * 0.02; });
+    stones.forEach((st, j) => { st.sp.position.y = 0.75 + Math.sin(tt * 2 + j) * 0.08; });
+    // gentle hint for the nearest flower
+    let near = null, nd = 3.2; flowers.forEach((fl) => { const d = Math.hypot(fl.g.position.x - me.x, fl.g.position.z - me.z); if (d < nd) { nd = d; near = fl; } });
+    const nid = near ? near.idx : null;
+    if (nid !== ctx.near) { ctx.near = nid; if (!s.walkInfo) { const el = document.getElementById('walkInfo'); if (el) el.innerHTML = nid === null ? walkInfoHTML() : '<p class="walkhint">Tap the flower to remember ' + esc(list[nid].day + '\'s ' + list[nid].meal.toLowerCase()) + '</p>'; } }
+    gl.render(scene, cam);
+    ctx.raf = requestAnimationFrame(tick);
+  };
+  ctx.raf = requestAnimationFrame(tick);
+  const ld = document.getElementById('wload'); if (ld) ld.remove();
+}
+function disposeWorld() {
+  const c = W3.ctx; if (!c) return;
+  cancelAnimationFrame(c.raf);
+  c.scene.traverse((o) => { if (o.geometry) o.geometry.dispose(); if (o.material) { if (o.material.map) o.material.map.dispose(); o.material.dispose(); } });
+  c.gl.dispose(); c.gl.domElement.remove();
+  W3.ctx = null;
 }
 
 /* ---------- small building blocks ---------- */
@@ -790,8 +971,8 @@ V.mem = () => {
 /* ---------- stroll: walk through your garden ---------- */
 V.stroll = () => {
   const list = gardenList();
-  return '<div class="stroll">' + sceneHTML('walk', list) +
-    '<div class="strollbar"><button class="iconbtn" data-act="exitWalk" aria-label="Leave the walk">' + ICON.close + '</button><span class="pillc" id="walkCount">' + s.visited.length + ' of ' + gardenSpots(list).length + ' visited</span><span style="width:40px"></span></div>' +
+  return '<div class="world" id="world"><div class="paperfx"></div><div id="wload" class="wload">Planting your garden…</div>' +
+    '<div class="strollbar"><button class="iconbtn" data-act="exitWalk" aria-label="Leave the walk">' + ICON.close + '</button><span class="pillc" id="walkCount">' + s.visited.length + ' of ' + list.length + ' visited</span><span style="width:40px"></span></div>' +
     '<div class="walkinfo" id="walkInfo">' + walkInfoHTML() + '</div></div>';
 };
 
@@ -946,9 +1127,9 @@ const ACT = {
   },
   stone: (a) => { const st = STONES.find((x) => x.k === a); s.walkInfo = null; refreshWalkUI(); walkTo(nearestT(st.x, st.y), () => { s.walkInfo = { type: 'stone', k: a }; refreshWalkUI(); }); },
   ground: (a, e) => { const w = document.getElementById('gworld'), r = w.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width * IMG_W, y = (e.clientY - r.top) / r.height * IMG_H; s.walkInfo = null; refreshWalkUI(); walkTo(nearestT(x, y)); },
-  walkOn: () => { s.walkInfo = null; refreshWalkUI(); walkTo(Math.min(PATH.length - 1, Math.floor(walker.t) + 2)); },
+  walkOn: () => { s.walkInfo = null; refreshWalkUI(); if (!W3.ctx) walkTo(Math.min(PATH.length - 1, Math.floor(walker.t) + 2)); },
   startWalk: () => { s.walkInfo = null; walker.t = HOME_T; go('stroll'); },
-  exitWalk: () => { cancelAnimationFrame(walker.raf); s.gTab = 'flowers'; go('garden'); },
+  exitWalk: () => { cancelAnimationFrame(walker.raf); disposeWorld(); s.gTab = 'flowers'; go('garden'); },
   openMem: (a) => { s.memFrom = s.screen === 'stroll' ? 'stroll' : (s.screen === 'today' ? 'today' : 'garden'); s.memIdx = +a; go('mem'); },
   memStep: (a) => { s.memIdx += +a; render(); },
   memBack: () => go(s.memFrom === 'stroll' ? 'stroll' : (s.memFrom === 'today' ? 'today' : 'garden')),
@@ -1257,12 +1438,13 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let timer = null;
 function render() {
   clearTimeout(timer);
+  if (W3.ctx) disposeWorld();
   app.innerHTML = V[s.screen]();
   renderChrome();
   if (s.screen === 'scan') timer = setTimeout(() => { if (s.screen === 'scan') ACT.afterScan(); }, s.mode === 'curious' ? 3300 : 1800);
   if (s.screen === 'order' && anim) { if (!reduce) animateChart(anim.from, s.order); anim = null; }
   if (s.bloom && s.screen === 'today') s.bloom = false;
-  if (s.screen === 'stroll') requestAnimationFrame(() => placeSprite(0));
+  if (s.screen === 'stroll') loadThree(() => { if (s.screen === 'stroll' && !W3.ctx) initWorld(); });
   window.claude?.hot?.snapshot?.(() => Object.assign({}, s, { toast: null, sheet: null }));
 }
 const device = document.getElementById('device');
@@ -1271,7 +1453,7 @@ function fit() {
   if (innerWidth > 500) { SCALE = Math.min(1, (innerHeight - 40) / 876); device.style.transform = SCALE < 1 ? 'scale(' + SCALE + ')' : ''; device.style.marginBottom = (876 * (SCALE - 1)) + 'px'; }
   else { SCALE = 1; device.style.transform = ''; device.style.marginBottom = ''; }
 }
-addEventListener('resize', () => { fit(); if (s.screen === 'stroll') placeSprite(0); }); fit();
+addEventListener('resize', () => { fit(); if (W3.ctx) W3.ctx.resize(); }); fit();
 const start = (data) => { if (data && data.screen && V[data.screen]) s = Object.assign(fresh(), data); render(); };
 if (window.claude?.hot?.ready) window.claude.hot.ready(start); else start(window.claude?.hot?.data ?? {});
 }
